@@ -1,0 +1,212 @@
+models:
+  - name: stg_olist__customers
+    description: "Satu baris per customer_id. Data pelanggan yang sudah dibersihkan."
+    data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "length(customer_zip_code_prefix) = 5"
+          config:
+            severity: warn
+    columns:
+      - name: customer_id
+        data_tests: [not_null, unique]
+      - name: customer_unique_id
+        data_tests: [not_null]
+      - name: customer_city
+        data_tests:
+          - not_empty_string
+      - name: customer_state
+        data_tests:
+          - not_empty_string
+
+  - name: stg_olist__sellers
+    description: "Satu baris per penjual. Kota dan kode negara bagian sudah diseragamkan."
+    columns:
+      - name: seller_id
+        data_tests: [not_null, unique]
+      - name: seller_city
+        data_tests:
+          - not_empty_string
+      - name: seller_state
+        data_tests:
+          - not_empty_string
+
+  - name: stg_olist__products
+    description: "Satu baris per produk. Ukuran dan jumlah sudah bertipe bilangan bulat."
+    columns:
+      - name: product_id
+        data_tests: [not_null, unique]
+      - name: product_category_name
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_olist__product_category_translation')
+                field: product_category_name
+              config:
+                severity: warn
+          - not_empty_string
+
+  - name: stg_olist__product_category_translation
+    description: "Satu baris per nama kategori beserta terjemahan bahasa Inggrisnya."
+    columns:
+      - name: product_category_name
+        data_tests:
+          - not_null
+          - unique
+          - not_empty_string
+      - name: product_category_name_english
+        data_tests:
+          - not_empty_string
+
+  - name: stg_olist__orders
+    description: "Satu baris per pesanan, dengan penanda urutan waktu yang janggal."
+    columns:
+      - name: order_id
+        data_tests: [not_null, unique]
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_olist__customers')
+                field: customer_id
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - created
+                  - approved
+                  - invoiced
+                  - processing
+                  - shipped
+                  - delivered
+                  - unavailable
+                  - canceled
+          - not_empty_string
+      - name: has_timestamp_anomaly
+        data_tests: [not_null]
+
+  - name: stg_olist__order_items
+    description: "Satu baris per barang dalam satu pesanan."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - order_id
+              - order_item_id
+    columns:
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_olist__orders')
+                field: order_id
+      - name: order_item_id
+        data_tests: [not_null]
+      - name: product_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_olist__products')
+                field: product_id
+      - name: seller_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_olist__sellers')
+                field: seller_id
+      - name: price
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+      - name: freight_value
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+
+  - name: stg_olist__order_payments
+    description: "Satu baris per urutan pembayaran dalam satu pesanan."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - order_id
+              - payment_sequential
+    columns:
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_olist__orders')
+                field: order_id
+      - name: payment_sequential
+        data_tests: [not_null]
+      - name: payment_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - credit_card
+                  - boleto
+                  - voucher
+                  - debit_card
+                  - not_defined
+          - not_empty_string
+      - name: payment_value
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+
+  - name: stg_olist__order_reviews
+    description: "Satu baris per pasangan ulasan dan pesanan."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - review_id
+              - order_id
+    columns:
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_olist__orders')
+                field: order_id
+      - name: review_score
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+      - name: review_comment_title
+        data_tests:
+          - not_empty_string
+      - name: review_comment_message
+        data_tests:
+          - not_empty_string
+
+  - name: stg_olist__geolocation
+    description: "Satu baris per data lokasi unik, setelah duplikat persis dibuang."
+    columns:
+      - name: geolocation_sk
+        data_tests: [not_null, unique]
+      - name: geolocation_lat
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "between -90 and 90"
+      - name: geolocation_lng
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "between -180 and 180"
+      - name: geolocation_city
+        data_tests:
+          - not_empty_string
+      - name: geolocation_state
+        data_tests:
+          - not_empty_string
