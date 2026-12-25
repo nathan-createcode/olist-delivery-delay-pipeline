@@ -18,6 +18,12 @@ models:
       - name: customer_state
         data_tests:
           - not_empty_string
+      - name: _source_file
+        description: '{{ doc("source_file") }}'
+      - name: _ingested_at
+        description: '{{ doc("ingested_at") }}'
+      - name: _silver_loaded_at
+        description: '{{ doc("silver_loaded_at") }}'
 
   - name: stg_olist__sellers
     description: "Satu baris per penjual. Kota dan kode negara bagian sudah diseragamkan."
@@ -30,6 +36,12 @@ models:
       - name: seller_state
         data_tests:
           - not_empty_string
+      - name: _source_file
+        description: '{{ doc("source_file") }}'
+      - name: _ingested_at
+        description: '{{ doc("ingested_at") }}'
+      - name: _silver_loaded_at
+        description: '{{ doc("silver_loaded_at") }}'
 
   - name: stg_olist__products
     description: "Satu baris per produk. Ukuran dan jumlah sudah bertipe bilangan bulat."
@@ -45,6 +57,12 @@ models:
               config:
                 severity: warn
           - not_empty_string
+      - name: _source_file
+        description: '{{ doc("source_file") }}'
+      - name: _ingested_at
+        description: '{{ doc("ingested_at") }}'
+      - name: _silver_loaded_at
+        description: '{{ doc("silver_loaded_at") }}'
 
   - name: stg_olist__product_category_translation
     description: "Satu baris per nama kategori beserta terjemahan bahasa Inggrisnya."
@@ -57,6 +75,12 @@ models:
       - name: product_category_name_english
         data_tests:
           - not_empty_string
+      - name: _source_file
+        description: '{{ doc("source_file") }}'
+      - name: _ingested_at
+        description: '{{ doc("ingested_at") }}'
+      - name: _silver_loaded_at
+        description: '{{ doc("silver_loaded_at") }}'
 
   - name: stg_olist__orders
     description: "Satu baris per pesanan, dengan penanda urutan waktu yang janggal."
@@ -85,7 +109,14 @@ models:
                   - canceled
           - not_empty_string
       - name: has_timestamp_anomaly
+        description: '{{ doc("has_timestamp_anomaly") }}'
         data_tests: [not_null]
+      - name: _source_file
+        description: '{{ doc("source_file") }}'
+      - name: _ingested_at
+        description: '{{ doc("ingested_at") }}'
+      - name: _silver_loaded_at
+        description: '{{ doc("silver_loaded_at") }}'
 
   - name: stg_olist__order_items
     description: "Satu baris per barang dalam satu pesanan."
@@ -126,6 +157,12 @@ models:
           - dbt_utils.expression_is_true:
               arguments:
                 expression: ">= 0"
+      - name: _source_file
+        description: '{{ doc("source_file") }}'
+      - name: _ingested_at
+        description: '{{ doc("ingested_at") }}'
+      - name: _silver_loaded_at
+        description: '{{ doc("silver_loaded_at") }}'
 
   - name: stg_olist__order_payments
     description: "Satu baris per urutan pembayaran dalam satu pesanan."
@@ -160,6 +197,12 @@ models:
           - dbt_utils.expression_is_true:
               arguments:
                 expression: ">= 0"
+      - name: _source_file
+        description: '{{ doc("source_file") }}'
+      - name: _ingested_at
+        description: '{{ doc("ingested_at") }}'
+      - name: _silver_loaded_at
+        description: '{{ doc("silver_loaded_at") }}'
 
   - name: stg_olist__order_reviews
     description: "Satu baris per pasangan ulasan dan pesanan."
@@ -188,6 +231,14 @@ models:
       - name: review_comment_message
         data_tests:
           - not_empty_string
+      - name: is_duplicate_key
+        description: '{{ doc("is_duplicate_key") }}'
+      - name: _source_file
+        description: '{{ doc("source_file") }}'
+      - name: _ingested_at
+        description: '{{ doc("ingested_at") }}'
+      - name: _silver_loaded_at
+        description: '{{ doc("silver_loaded_at") }}'
 
   - name: stg_olist__geolocation
     description: "Satu baris per data lokasi unik, setelah duplikat persis dibuang."
@@ -210,3 +261,9 @@ models:
       - name: geolocation_state
         data_tests:
           - not_empty_string
+      - name: _source_file
+        description: '{{ doc("source_file") }}'
+      - name: _ingested_at
+        description: '{{ doc("ingested_at") }}'
+      - name: _silver_loaded_at
+        description: '{{ doc("silver_loaded_at") }}'
