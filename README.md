@@ -1,7 +1,8 @@
 # supply-chain-pipeline
 
 Project portofolio Data Engineer #1: pipeline data end-to-end dengan dataset
-Olist Brazilian E-Commerce. Tahap 1 (Bronze layer) sudah selesai.
+Olist Brazilian E-Commerce. Tahap 1 (Bronze layer) dan Tahap 2 (Silver layer)
+sudah selesai.
 
 ## Bronze Layer (Stage 1)
 
@@ -83,4 +84,42 @@ pemeriksaan tipe data, uji idempotensi, dan uji kegagalan.
 | `scripts/` | Skrip bantu, misalnya `reconcile.py`                                     |
 | `tests/`   | Tes otomatis dengan pytest                                               |
 | `docs/`    | Dokumentasi dan log verifikasi                                           |
-| `sql/`     | Skrip SQL penyiapan database (00_setup.sql)                              |
+| `sql/`     | Skrip SQL penyiapan database dan schema                                  |
+| `dbt/`     | Project dbt untuk lapisan Silver (model, macro, tes)                     |
+
+## Silver Layer (Stage 2)
+
+Lapisan Silver membersihkan dan menyeragamkan 9 tabel Bronze (data mentah) dengan **dbt**
+(dbt-core 1.12, adapter PostgreSQL) menjadi 9 model staging `stg_olist__*`.
+Silver tidak memuat logika bisnis.
+
+### Arsitektur
+```
+bronze (9 tabel mentah, kolom data bertipe teks)
+   ↓ dbt: source('olist', ...)
+silver (9 model stg_olist__*, bertipe dan bersih, 1:1 dengan sumber)
+```
+- Target `dev` menulis ke schema `dev_silver`; target `prod` menulis ke schema `silver`.
+- Standar kebersihan dan alasan desain: [ADR 0002](docs/adr/0002-silver-layer-design.md).
+
+![Lineage Bronze ke Silver](docs/images/silver-lineage.png)
+
+### Cara menjalankan
+Perintah berikut untuk PowerShell, dengan virtual environment aktif dan file `.env` terisi.
+
+```powershell
+python -m src.main                                    # isi Bronze (dari folder utama)
+cd dbt
+dotenv -f ..\.env run -- dbt deps                     # pasang package dbt
+dotenv -f ..\.env run -- dbt build --select tag:silver   # dev
+dotenv -f ..\.env run -- dbt build --select tag:silver --target prod
+```
+
+### Kualitas data
+- `dbt build` menjalankan 9 model dan 55 tes data: 54 tes lulus, 1 peringatan, 0 error.
+- Peringatan: 13 produk memiliki kategori yang tidak ada di tabel terjemahan
+  (`pc_gamer` dan `portateis_cozinha_e_preparadores_de_alimentos`).
+- Ulasan: `review_id` saja tidak unik, sehingga kunci tabel adalah pasangan `review_id` dan `order_id`.
+- Geolokasi: 261.831 baris duplikat persis dibuang (1.000.163 menjadi 738.332 baris).
+- Pesanan: 1.382 pesanan dengan urutan waktu yang janggal ditandai, tidak dibuang.
+- Rincian keputusan tes: [silver-test-decisions.md](docs/silver-test-decisions.md).

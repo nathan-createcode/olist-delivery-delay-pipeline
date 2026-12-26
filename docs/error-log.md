@@ -83,3 +83,17 @@ Ketiga kegagalan di bawah dibuat dengan sengaja di target dev, supaya bentuknya 
 | Kolom uang kehilangan presisi `numeric(12,2)` | konversi tipe hanya ada di dalam `case` | bungkus seluruh `case` dengan konversi tipe |
 | Kolom pada file YAML tidak cocok dengan tabel, tetapi `dbt parse` lolos | `dbt parse` tidak memeriksa nama kolom | samakan nama persis, termasuk awalan `_` |
 | Tes `expression_is_true` menghasilkan ekspresi yang salah | pada tingkat kolom, nama kolom ditempelkan di depan ekspresi | ekspresi berupa fungsi dipasang pada tingkat model |
+
+### requirements.txt tidak bisa dipasang karena versi protobuf bentrok
+
+- **Tanggal:** 26 Desember 2026
+- **Konteks:** menambahkan dbt-core dan dbt-postgres ke `requirements.txt`, lalu memeriksanya
+  dengan `pip install --dry-run -r requirements.txt`.
+- **Pesan error:** `ERROR: ResolutionImpossible`. File meminta `protobuf==7.36.2`, sedangkan
+  `dbt-adapters` 1.25.0 meminta `protobuf>=6.0,<7.0`.
+- **Yang dicoba:** `pip show protobuf` menunjukkan versi 7.36.2 terpasang, dan `pip check`
+  melaporkan bentrok dengan `dbt-adapters` dan `dbt-common`.
+- **Solusi:** `pip install "protobuf>=6.0,<7.0"` (terpasang 6.33.6), lalu versinya
+  disamakan di `requirements.txt`.
+- **Pelajaran:** dbt yang berjalan belum berarti versi paketnya cocok. Jalankan `pip check`
+  sesudah memasang paket baru.
