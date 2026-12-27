@@ -174,7 +174,7 @@ Commands are for PowerShell, run from the project root.
 <br>
 
 ```
-supply-chain-pipeline/
+olist-delivery-delay-pipeline/
 ├── src/              Bronze pipeline: config, logger, download, reader, loader, main
 ├── scripts/          reconcile.py: CSV vs. table row counts
 ├── tests/            pytest unit tests
