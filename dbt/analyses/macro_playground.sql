@@ -1,3 +1,5 @@
+-- Demo of the cleaning macros: each pair shows a valid input and an invalid one that becomes NULL.
+
 select
     {{ clean_text("'  Sao Paulo  '", case="lower") }} as t1,
     {{ clean_text("'   '") }} as t2,
