@@ -128,7 +128,7 @@ A tool is added only when the problem needs it as much as it needs Python, SQL, 
 | S3 + Athena | Would only move results that PostgreSQL already answers |
 | Airflow | Scheduling a static dataset would be practice only |
 | Kafka | Streaming would be artificial (a replay of static files) |
-| Floci / Terraform | Dropped together with the AWS stage |
+| AWS / Terraform | Dropped together with the AWS stage |
 
 <details>
 <summary><b>Run it locally</b></summary>
