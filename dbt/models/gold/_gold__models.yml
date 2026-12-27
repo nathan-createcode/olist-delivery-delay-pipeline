@@ -84,3 +84,24 @@ models:
               arguments:
                 to: ref('dim_products')
                 field: product_id
+
+  - name: mart_delivery_by_seller
+    columns:
+      - name: seller_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_sellers')
+                field: seller_id
+
+  - name: mart_delivery_by_region
+    columns:
+      - name: customer_state
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_region
+        data_tests:
+          - not_null

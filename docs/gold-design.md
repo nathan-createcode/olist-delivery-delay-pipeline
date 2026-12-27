@@ -79,3 +79,32 @@ Dipakai untuk mencocokkan hasil tabel Gold nanti. Dihitung dari data Silver di l
 | Pesanan yang bisa dinilai (punya tanggal terima) | 96.476 |
 | Pesanan telat | 6.535 |
 | Baris barang pesanan | 112.650 |
+
+## Temuan awal
+
+Sebuah pesanan disebut **terlambat** kalau diterima pelanggan setelah tanggal estimasi. Persentase telat dihitung hanya dari pesanan yang **bisa dinilai**, yaitu yang punya tanggal terima. Secara keseluruhan, 6.535 dari 96.476 pesanan terlambat (6,8%).
+
+### Seller dengan persentase telat tertinggi
+
+Hanya seller dengan minimal 30 pesanan yang bisa dinilai. **Telat serah** berarti seller menyerahkan barang ke kurir melewati batas waktunya, dan dihitung dari pesanan yang data serah dan batasnya lengkap.
+
+| Seller | Kota (negara bagian) | Total pesanan | Telat / bisa dinilai | Persentase telat | Persentase telat serah |
+|---|---|---|---|---|---|
+| ede0c03645598cdfc63ca8237acbe73d | Ribeirao Preto (SP) | 46 | 14 / 43 | 32,6% | 17,8% |
+| ad781527c93d00d89a11eecd9dcad7c1 | Sao Jose do Rio Preto (SP) | 44 | 12 / 38 | 31,6% | 46,2% |
+| 54965bbe3e4f07ae045b90b0b8541f52 | Foz do Iguacu (PR) | 78 | 22 / 73 | 30,1% | 53,9% |
+
+### Negara bagian dengan persentase telat tertinggi
+
+| Negara bagian | Wilayah | Total pesanan | Telat / bisa dinilai | Persentase telat |
+|---|---|---|---|---|
+| AL | Nordeste | 413 | 85 / 397 | 21,4% |
+| MA | Nordeste | 747 | 125 / 717 | 17,4% |
+| SE | Nordeste | 350 | 51 / 335 | 15,2% |
+
+### Catatan membaca hasil
+
+- Lima negara bagian teratas semuanya berada di wilayah Nordeste.
+- RJ memiliki persentase 12,1%, lebih rendah dari AL, tetapi jumlah pesanan telatnya jauh lebih besar (1.495). Persentase dan jumlah perlu dibaca bersama.
+- Telat serah tidak selalu sejalan dengan telat sampai. Data ini belum cukup untuk menyimpulkan penyebab keterlambatan.
+- Pesanan yang tidak pernah sampai tidak terhitung terlambat.
