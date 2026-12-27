@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<defs>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#22304D"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/></marker>
+<marker id="arrd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5D6B84"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="560" rx="20" fill="#0B1220"/>
+<rect x="0" y="0" width="1200" height="560" rx="20" fill="url(#dots)" opacity="0.55"/>
+<rect x="0.5" y="0.5" width="1199" height="559" rx="20" fill="none" stroke="#22304D"/>
+<text x="40" y="52" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="start" letter-spacing="2">WHY IT MATTERS</text>
+<text x="40" y="86" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#E6EDF7" text-anchor="start" >Promised in 24 days, delivered in 12, yet late orders lose stars</text>
+<rect x="32" y="120" width="360" height="410" rx="16" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<text x="60" y="164" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#38BDF8" text-anchor="start" letter-spacing="1.5">PROMISE VS REALITY</text>
+<text x="60" y="220" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="800" fill="#E6EDF7" text-anchor="start" >24.4</text>
+<text x="162" y="214" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#8B98AE" text-anchor="start" >days promised on average</text>
+<rect x="60" y="236" width="304" height="10" rx="5" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="60" y="236" width="285.29230769230765" height="10" rx="5" fill="#AEB9CA" stroke="none" stroke-width="1" />
+<text x="60" y="312" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="800" fill="#E6EDF7" text-anchor="start" >12.5</text>
+<text x="162" y="306" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#8B98AE" text-anchor="start" >days it actually took</text>
+<rect x="60" y="328" width="304" height="10" rx="5" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="60" y="328" width="146.15384615384616" height="10" rx="5" fill="#34D399" stroke="none" stroke-width="1" />
+<line x1="60" y1="420" x2="364" y2="420" stroke="#22304D"/>
+<text x="60" y="464" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#E6EDF7" text-anchor="start" >91.9%</text>
+<text x="172" y="458" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#8B98AE" text-anchor="start" >of orders arrive early</text>
+<text x="60" y="504" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5D6B84" text-anchor="start" >Median delivery: 10 days · 96,476 orders</text>
+<rect x="412" y="120" width="756" height="410" rx="16" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<text x="440" y="164" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#38BDF8" text-anchor="start" letter-spacing="1.5">AVERAGE REVIEW BY ARRIVAL</text>
+<text x="440" y="186" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >1–5 stars · share of 1–2 star reviews in brackets</text>
+<rect x="469.3333333333333" y="262.096" width="58" height="203.90400000000002" rx="4" fill="#5B8DB8"/>
+<rect x="469.3333333333333" y="460" width="58" height="6" fill="#5B8DB8"/>
+<text x="498.3333333333333" y="232.096" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#E6EDF7" text-anchor="middle" >4.32</text>
+<text x="498.3333333333333" y="250.096" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#8B98AE" text-anchor="middle" >(9% low)</text>
+<text x="498.3333333333333" y="488" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#8B98AE" text-anchor="middle" >8+ days early</text>
+<text x="498.3333333333333" y="506" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#5D6B84" text-anchor="middle" >71,308 orders</text>
+<rect x="586.0" y="267.76" width="58" height="198.24" rx="4" fill="#5B8DB8"/>
+<rect x="586.0" y="460" width="58" height="6" fill="#5B8DB8"/>
+<text x="615.0" y="237.76" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#E6EDF7" text-anchor="middle" >4.20</text>
+<text x="615.0" y="255.76" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#8B98AE" text-anchor="middle" >(10% low)</text>
+<text x="615.0" y="488" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#8B98AE" text-anchor="middle" >1–7 days early</text>
+<text x="615.0" y="506" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#5D6B84" text-anchor="middle" >17,341 orders</text>
+<rect x="702.6666666666667" y="275.784" width="58" height="190.216" rx="4" fill="#5B8DB8"/>
+<rect x="702.6666666666667" y="460" width="58" height="6" fill="#5B8DB8"/>
+<text x="731.6666666666667" y="245.784" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#E6EDF7" text-anchor="middle" >4.03</text>
+<text x="731.6666666666667" y="263.784" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#8B98AE" text-anchor="middle" >(12% low)</text>
+<text x="731.6666666666667" y="488" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#8B98AE" text-anchor="middle" >on the day</text>
+<text x="731.6666666666667" y="506" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#5D6B84" text-anchor="middle" >1,292 orders</text>
+<rect x="819.3333333333334" y="310.712" width="58" height="155.288" rx="4" fill="#F87171"/>
+<rect x="819.3333333333334" y="460" width="58" height="6" fill="#F87171"/>
+<text x="848.3333333333334" y="280.712" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#E6EDF7" text-anchor="middle" >3.29</text>
+<text x="848.3333333333334" y="298.712" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#8B98AE" text-anchor="middle" >(32% low)</text>
+<text x="848.3333333333334" y="488" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E6EDF7" text-anchor="middle" >1–3 days late</text>
+<text x="848.3333333333334" y="506" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#5D6B84" text-anchor="middle" >1,870 orders</text>
+<rect x="936.0000000000001" y="366.88" width="58" height="99.12" rx="4" fill="#F87171"/>
+<rect x="936.0000000000001" y="460" width="58" height="6" fill="#F87171"/>
+<text x="965.0000000000001" y="336.88" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#E6EDF7" text-anchor="middle" >2.10</text>
+<text x="965.0000000000001" y="354.88" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#8B98AE" text-anchor="middle" >(68% low)</text>
+<text x="965.0000000000001" y="488" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E6EDF7" text-anchor="middle" >4–7 days late</text>
+<text x="965.0000000000001" y="506" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#5D6B84" text-anchor="middle" >1,802 orders</text>
+<rect x="1052.6666666666667" y="385.76" width="58" height="80.24" rx="4" fill="#F87171"/>
+<rect x="1052.6666666666667" y="460" width="58" height="6" fill="#F87171"/>
+<text x="1081.6666666666667" y="355.76" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#E6EDF7" text-anchor="middle" >1.70</text>
+<text x="1081.6666666666667" y="373.76" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#8B98AE" text-anchor="middle" >(79% low)</text>
+<text x="1081.6666666666667" y="488" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E6EDF7" text-anchor="middle" >8+ days late</text>
+<text x="1081.6666666666667" y="506" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#5D6B84" text-anchor="middle" >2,863 orders</text>
+<line x1="440" y1="466" x2="1140" y2="466" stroke="#22304D"/>
+</svg>

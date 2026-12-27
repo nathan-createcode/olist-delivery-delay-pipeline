@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430">
+<defs>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#22304D"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/></marker>
+<marker id="arrd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5D6B84"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="430" rx="20" fill="#0B1220"/>
+<rect x="0" y="0" width="1200" height="430" rx="20" fill="url(#dots)" opacity="0.55"/>
+<rect x="0.5" y="0.5" width="1199" height="429" rx="20" fill="none" stroke="#22304D"/>
+<text x="40" y="52" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="start" letter-spacing="2">DATA QUALITY</text>
+<text x="40" y="86" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#E6EDF7" text-anchor="start" >Tested at every layer</text>
+<rect x="32" y="118" width="364" height="236" rx="16" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="32" y="118" width="364" height="5" rx="2.5" fill="#D58B4F"/>
+<text x="56" y="154" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#D58B4F" text-anchor="start" letter-spacing="2">BRONZE</text>
+<text x="56" y="176" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >row-count reconciliation</text>
+<text x="56" y="222" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="18" font-weight="800" fill="#E6EDF7" text-anchor="start" >9 / 9</text>
+<text x="150" y="212" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >tables match their CSV row</text>
+<text x="150" y="229" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >counts</text>
+<text x="56" y="268" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="18" font-weight="800" fill="#E6EDF7" text-anchor="start" >1:1</text>
+<text x="150" y="258" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >re-run stays at 99,441 orders</text>
+<text x="150" y="275" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >(idempotent)</text>
+<text x="56" y="314" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="18" font-weight="800" fill="#E6EDF7" text-anchor="start" >6</text>
+<text x="150" y="312" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >pytest unit tests pass</text>
+<rect x="418" y="118" width="364" height="236" rx="16" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="418" y="118" width="364" height="5" rx="2.5" fill="#AEB9CA"/>
+<text x="442" y="154" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#AEB9CA" text-anchor="start" letter-spacing="2">SILVER</text>
+<text x="442" y="176" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >55 dbt tests · 54 pass · 1 warn</text>
+<text x="442" y="222" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="18" font-weight="800" fill="#E6EDF7" text-anchor="start" >261,831</text>
+<text x="536" y="212" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >exact duplicates removed</text>
+<text x="536" y="229" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >(geolocation)</text>
+<text x="442" y="268" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="18" font-weight="800" fill="#E6EDF7" text-anchor="start" >1,382</text>
+<text x="536" y="258" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >orders flagged for odd</text>
+<text x="536" y="275" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >timestamps</text>
+<text x="442" y="314" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="18" font-weight="800" fill="#E6EDF7" text-anchor="start" >13</text>
+<text x="536" y="304" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >products without category</text>
+<text x="536" y="321" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >translation (warn, accepted)</text>
+<rect x="804" y="118" width="364" height="236" rx="16" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="804" y="118" width="364" height="5" rx="2.5" fill="#E9B949"/>
+<text x="828" y="154" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#E9B949" text-anchor="start" letter-spacing="2">GOLD</text>
+<text x="828" y="176" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >33 dbt tests · all pass</text>
+<text x="828" y="222" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="18" font-weight="800" fill="#E6EDF7" text-anchor="start" >=</text>
+<text x="922" y="220" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >row counts match Silver</text>
+<text x="828" y="268" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="18" font-weight="800" fill="#E6EDF7" text-anchor="start" >=</text>
+<text x="922" y="266" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >money totals match Silver</text>
+<text x="828" y="314" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="18" font-weight="800" fill="#E6EDF7" text-anchor="start" >&gt; 0</text>
+<text x="922" y="312" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >late = delay_days &gt; 0, tested</text>
+<rect x="32" y="372" width="1136" height="40" rx="12" fill="#0F2233" stroke="#1E4A66" stroke-width="1" />
+<text x="600.0" y="398" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="14" font-weight="600" fill="#9ED8F5" text-anchor="middle" >dbt build (Silver + Gold, 106 nodes):  PASS 105  ·  WARN 1  ·  ERROR 0  ·  ~25 s</text>
+</svg>

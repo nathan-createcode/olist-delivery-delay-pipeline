@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<defs>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#22304D"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/></marker>
+<marker id="arrd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5D6B84"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="620" rx="20" fill="#0B1220"/>
+<rect x="0" y="0" width="1200" height="620" rx="20" fill="url(#dots)" opacity="0.55"/>
+<rect x="0.5" y="0.5" width="1199" height="619" rx="20" fill="none" stroke="#22304D"/>
+<text x="40" y="52" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="start" letter-spacing="2">ARCHITECTURE</text>
+<text x="40" y="86" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#E6EDF7" text-anchor="start" >From raw CSV to business-ready tables</text>
+<rect x="32.0" y="128" width="180" height="104" rx="14" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="32.0" y="128" width="180" height="6" rx="3" fill="#38BDF8"/>
+<text x="50.0" y="162" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#38BDF8" text-anchor="start" letter-spacing="2">SOURCE</text>
+<text x="50.0" y="190" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#E6EDF7" text-anchor="start" >Olist dataset</text>
+<text x="50.0" y="214" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >Kaggle · kagglehub</text>
+<rect x="32.0" y="246" width="180" height="300" rx="14" fill="#0E1628" stroke="#22304D" stroke-width="1" />
+<circle cx="52.0" cy="275" r="3.5" fill="#38BDF8"/>
+<text x="66.0" y="280" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >9 CSV files</text>
+<circle cx="52.0" cy="315" r="3.5" fill="#38BDF8"/>
+<text x="66.0" y="320" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >public dataset</text>
+<circle cx="52.0" cy="355" r="3.5" fill="#38BDF8"/>
+<text x="66.0" y="360" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >no API token</text>
+<circle cx="52.0" cy="395" r="3.5" fill="#38BDF8"/>
+<text x="66.0" y="400" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >saved to data/raw/</text>
+<line x1="218.0" y1="180.0" x2="240.0" y2="180.0" stroke="#38BDF8" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="246.0" y="128" width="215" height="104" rx="14" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="246.0" y="128" width="215" height="6" rx="3" fill="#D58B4F"/>
+<text x="264.0" y="162" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#D58B4F" text-anchor="start" letter-spacing="2">BRONZE</text>
+<text x="264.0" y="190" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#E6EDF7" text-anchor="start" >Raw, as-is</text>
+<text x="264.0" y="214" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >Python · pandas · SQLAlchemy</text>
+<rect x="246.0" y="246" width="215" height="300" rx="14" fill="#0E1628" stroke="#22304D" stroke-width="1" />
+<circle cx="266.0" cy="275" r="3.5" fill="#D58B4F"/>
+<text x="280.0" y="280" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >schema bronze</text>
+<circle cx="266.0" cy="315" r="3.5" fill="#D58B4F"/>
+<text x="280.0" y="320" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >9 tables, all text</text>
+<circle cx="266.0" cy="355" r="3.5" fill="#D58B4F"/>
+<text x="280.0" y="360" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >+ _source_file</text>
+<circle cx="266.0" cy="395" r="3.5" fill="#D58B4F"/>
+<text x="280.0" y="400" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >+ _ingested_at (UTC)</text>
+<circle cx="266.0" cy="435" r="3.5" fill="#D58B4F"/>
+<text x="280.0" y="440" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >full refresh</text>
+<circle cx="266.0" cy="475" r="3.5" fill="#D58B4F"/>
+<text x="280.0" y="480" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >50,000-row chunks</text>
+<circle cx="266.0" cy="515" r="3.5" fill="#D58B4F"/>
+<text x="280.0" y="520" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >fail-fast on error</text>
+<line x1="467.0" y1="180.0" x2="489.0" y2="180.0" stroke="#38BDF8" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="495.0" y="128" width="215" height="104" rx="14" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="495.0" y="128" width="215" height="6" rx="3" fill="#AEB9CA"/>
+<text x="513.0" y="162" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#AEB9CA" text-anchor="start" letter-spacing="2">SILVER</text>
+<text x="513.0" y="190" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#E6EDF7" text-anchor="start" >Cleaned, typed</text>
+<text x="513.0" y="214" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >dbt</text>
+<rect x="495.0" y="246" width="215" height="300" rx="14" fill="#0E1628" stroke="#22304D" stroke-width="1" />
+<circle cx="515.0" cy="275" r="3.5" fill="#AEB9CA"/>
+<text x="529.0" y="280" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >schema silver</text>
+<circle cx="515.0" cy="315" r="3.5" fill="#AEB9CA"/>
+<text x="529.0" y="320" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >9 staging models</text>
+<circle cx="515.0" cy="355" r="3.5" fill="#AEB9CA"/>
+<text x="529.0" y="360" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >1:1 with Bronze</text>
+<circle cx="515.0" cy="395" r="3.5" fill="#AEB9CA"/>
+<text x="529.0" y="400" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >trim · cast · dedupe</text>
+<circle cx="515.0" cy="435" r="3.5" fill="#AEB9CA"/>
+<text x="529.0" y="440" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >anomalies flagged</text>
+<circle cx="515.0" cy="475" r="3.5" fill="#AEB9CA"/>
+<text x="529.0" y="480" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >no business logic</text>
+<circle cx="515.0" cy="515" r="3.5" fill="#AEB9CA"/>
+<text x="529.0" y="520" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >55 data tests</text>
+<line x1="716.0" y1="180.0" x2="738.0" y2="180.0" stroke="#38BDF8" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="744.0" y="128" width="215" height="104" rx="14" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="744.0" y="128" width="215" height="6" rx="3" fill="#E9B949"/>
+<text x="762.0" y="162" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#E9B949" text-anchor="start" letter-spacing="2">GOLD</text>
+<text x="762.0" y="190" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#E6EDF7" text-anchor="start" >Business-ready</text>
+<text x="762.0" y="214" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >dbt · dbt_utils</text>
+<rect x="744.0" y="246" width="215" height="300" rx="14" fill="#0E1628" stroke="#22304D" stroke-width="1" />
+<circle cx="764.0" cy="275" r="3.5" fill="#E9B949"/>
+<text x="778.0" y="280" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >schema gold</text>
+<circle cx="764.0" cy="315" r="3.5" fill="#E9B949"/>
+<text x="778.0" y="320" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >star schema</text>
+<circle cx="764.0" cy="355" r="3.5" fill="#E9B949"/>
+<text x="778.0" y="360" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >4 dims · 2 facts</text>
+<circle cx="764.0" cy="395" r="3.5" fill="#E9B949"/>
+<text x="778.0" y="400" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >2 delivery marts</text>
+<circle cx="764.0" cy="435" r="3.5" fill="#E9B949"/>
+<text x="778.0" y="440" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >1 seed (state → region)</text>
+<circle cx="764.0" cy="475" r="3.5" fill="#E9B949"/>
+<text x="778.0" y="480" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >late = after estimate</text>
+<circle cx="764.0" cy="515" r="3.5" fill="#E9B949"/>
+<text x="778.0" y="520" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >33 data tests</text>
+<line x1="965.0" y1="180.0" x2="987.0" y2="180.0" stroke="#38BDF8" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="993.0" y="128" width="175" height="104" rx="14" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="993.0" y="128" width="175" height="6" rx="3" fill="#34D399"/>
+<text x="1011.0" y="162" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#34D399" text-anchor="start" letter-spacing="2">CONSUME</text>
+<text x="1011.0" y="190" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#E6EDF7" text-anchor="start" >Analysis</text>
+<text x="1011.0" y="214" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >SQL</text>
+<rect x="993.0" y="246" width="175" height="300" rx="14" fill="#0E1628" stroke="#22304D" stroke-width="1" />
+<circle cx="1013.0" cy="275" r="3.5" fill="#34D399"/>
+<text x="1027.0" y="280" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >late rate by seller</text>
+<circle cx="1013.0" cy="315" r="3.5" fill="#34D399"/>
+<text x="1027.0" y="320" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >late rate by state</text>
+<circle cx="1013.0" cy="355" r="3.5" fill="#34D399"/>
+<text x="1027.0" y="360" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E6EDF7" text-anchor="start" >late rate by region</text>
+<rect x="246.0" y="564" width="713.0" height="48" rx="12" fill="#0F2233" stroke="#1E4A66" stroke-width="1" />
+<text x="602.5" y="594" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#9ED8F5" text-anchor="middle" >PostgreSQL 18   ·   dev → dev_silver / dev_gold   ·   prod → silver / gold</text>
+</svg>

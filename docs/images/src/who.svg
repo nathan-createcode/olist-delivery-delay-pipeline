@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+<defs>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#22304D"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/></marker>
+<marker id="arrd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5D6B84"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="600" rx="20" fill="#0B1220"/>
+<rect x="0" y="0" width="1200" height="600" rx="20" fill="url(#dots)" opacity="0.55"/>
+<rect x="0.5" y="0.5" width="1199" height="599" rx="20" fill="none" stroke="#22304D"/>
+<text x="40" y="52" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="start" letter-spacing="2">WHO</text>
+<text x="40" y="86" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#E6EDF7" text-anchor="start" >Seller or carrier? Most late orders left the seller on time</text>
+<rect x="32" y="120" width="520" height="450" rx="16" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<text x="60" y="164" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#38BDF8" text-anchor="start" letter-spacing="1.5">LATE RATE BY HANDOVER</text>
+<text x="60" y="186" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >did the seller hand the parcel to the carrier on time?</text>
+<text x="60" y="240" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#E6EDF7" text-anchor="start" >Handed over late</text>
+<text x="524" y="240" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#E6EDF7" text-anchor="end" >20.8% late</text>
+<rect x="60" y="254" width="464" height="14" rx="7" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="60" y="254" width="402.1333333333334" height="14" rx="7" fill="#F87171" stroke="none" stroke-width="1" />
+<text x="60" y="290" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="start" >1,814 late of 8,725</text>
+<text x="60" y="324" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#E6EDF7" text-anchor="start" >Handed over on time</text>
+<text x="524" y="324" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#E6EDF7" text-anchor="end" >5.4% late</text>
+<rect x="60" y="338" width="464" height="14" rx="7" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="60" y="338" width="104.40000000000002" height="14" rx="7" fill="#5B8DB8" stroke="none" stroke-width="1" />
+<text x="60" y="374" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="start" >4,720 late of 87,750</text>
+<text x="60" y="436" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#E6EDF7" text-anchor="start" >But of all 6,534 late orders:</text>
+<rect x="60" y="450" width="127.99200000000002" height="26" rx="5" fill="#F87171" stroke="none" stroke-width="1" />
+<rect x="189.99200000000002" y="450" width="334.008" height="26" rx="5" fill="#5B8DB8" stroke="none" stroke-width="1" />
+<text x="124.49600000000001" y="468" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#0B1220" text-anchor="middle" >27.8%</text>
+<text x="356.496" y="468" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#0B1220" text-anchor="middle" >72.2% were handed over on time</text>
+<text x="60" y="506" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >A late handover makes a late delivery ~4x likelier,</text>
+<text x="60" y="524" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >yet most delays build up after the handover.</text>
+<rect x="572" y="120" width="596" height="450" rx="16" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<text x="600" y="164" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#38BDF8" text-anchor="start" letter-spacing="1.5">TOP 10 SELLERS BY LATE RATE</text>
+<text x="600" y="186" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >min. 30 evaluable orders · late handover vs 9.0% for all sellers</text>
+<text x="600" y="216" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11" font-weight="600" fill="#5D6B84" text-anchor="start" >seller</text>
+<text x="924" y="216" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11" font-weight="600" fill="#5D6B84" text-anchor="end" >late</text>
+<text x="952" y="216" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11" font-weight="600" fill="#5D6B84" text-anchor="start" >late handover</text>
+<text x="600" y="246" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#E6EDF7" text-anchor="start" >ede0c036…</text>
+<text x="704" y="246" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >Ribeirao Preto, SP</text>
+<text x="924" y="246" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#E6EDF7" text-anchor="end" >32.6%</text>
+<rect x="952" y="236" width="150" height="10" rx="5" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="952" y="236" width="33.375" height="10" rx="5" fill="#F87171" stroke="none" stroke-width="1" />
+<text x="1144" y="246" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E6EDF7" text-anchor="end" >17.8%</text>
+<line x1="968.875" y1="232" x2="968.875" y2="250" stroke="#E6EDF7" stroke-width="1.5" opacity="0.6"/>
+<text x="600" y="277" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#E6EDF7" text-anchor="start" >ad781527…</text>
+<text x="704" y="277" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >Sao Jose do Rio Preto, SP</text>
+<text x="924" y="277" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#E6EDF7" text-anchor="end" >31.6%</text>
+<rect x="952" y="267" width="150" height="10" rx="5" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="952" y="267" width="86.625" height="10" rx="5" fill="#F87171" stroke="none" stroke-width="1" />
+<text x="1144" y="277" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E6EDF7" text-anchor="end" >46.2%</text>
+<line x1="968.875" y1="263" x2="968.875" y2="281" stroke="#E6EDF7" stroke-width="1.5" opacity="0.6"/>
+<text x="600" y="308" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#E6EDF7" text-anchor="start" >54965bbe…</text>
+<text x="704" y="308" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >Foz do Iguacu, PR</text>
+<text x="924" y="308" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#E6EDF7" text-anchor="end" >30.1%</text>
+<rect x="952" y="298" width="150" height="10" rx="5" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="952" y="298" width="101.0625" height="10" rx="5" fill="#F87171" stroke="none" stroke-width="1" />
+<text x="1144" y="308" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E6EDF7" text-anchor="end" >53.9%</text>
+<line x1="968.875" y1="294" x2="968.875" y2="312" stroke="#E6EDF7" stroke-width="1.5" opacity="0.6"/>
+<text x="600" y="339" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#E6EDF7" text-anchor="start" >2a1348e9…</text>
+<text x="704" y="339" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >Belo Horizonte, MG</text>
+<text x="924" y="339" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#E6EDF7" text-anchor="end" >27.1%</text>
+<rect x="952" y="329" width="150" height="10" rx="5" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="952" y="329" width="75.0" height="10" rx="5" fill="#F87171" stroke="none" stroke-width="1" />
+<text x="1144" y="339" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E6EDF7" text-anchor="end" >40.0%</text>
+<line x1="968.875" y1="325" x2="968.875" y2="343" stroke="#E6EDF7" stroke-width="1.5" opacity="0.6"/>
+<text x="600" y="370" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#E6EDF7" text-anchor="start" >835f0f78…</text>
+<text x="704" y="370" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >Sao Paulo, SP</text>
+<text x="924" y="370" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#E6EDF7" text-anchor="end" >26.2%</text>
+<rect x="952" y="360" width="150" height="10" rx="5" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="952" y="360" width="138.375" height="10" rx="5" fill="#F87171" stroke="none" stroke-width="1" />
+<text x="1144" y="370" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E6EDF7" text-anchor="end" >73.8%</text>
+<line x1="968.875" y1="356" x2="968.875" y2="374" stroke="#E6EDF7" stroke-width="1.5" opacity="0.6"/>
+<text x="600" y="401" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#E6EDF7" text-anchor="start" >beadbee3…</text>
+<text x="704" y="401" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >Guarulhos, SP</text>
+<text x="924" y="401" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#E6EDF7" text-anchor="end" >23.4%</text>
+<rect x="952" y="391" width="150" height="10" rx="5" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="952" y="391" width="52.6875" height="10" rx="5" fill="#F87171" stroke="none" stroke-width="1" />
+<text x="1144" y="401" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E6EDF7" text-anchor="end" >28.1%</text>
+<line x1="968.875" y1="387" x2="968.875" y2="405" stroke="#E6EDF7" stroke-width="1.5" opacity="0.6"/>
+<text x="600" y="432" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#E6EDF7" text-anchor="start" >a49928bc…</text>
+<text x="704" y="432" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >Sao Paulo, SP</text>
+<text x="924" y="432" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#E6EDF7" text-anchor="end" >21.9%</text>
+<rect x="952" y="422" width="150" height="10" rx="5" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="952" y="422" width="103.3125" height="10" rx="5" fill="#F87171" stroke="none" stroke-width="1" />
+<text x="1144" y="432" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E6EDF7" text-anchor="end" >55.1%</text>
+<line x1="968.875" y1="418" x2="968.875" y2="436" stroke="#E6EDF7" stroke-width="1.5" opacity="0.6"/>
+<text x="600" y="463" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#E6EDF7" text-anchor="start" >ef990a83…</text>
+<text x="704" y="463" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >Joinville, SC</text>
+<text x="924" y="463" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#E6EDF7" text-anchor="end" >20.9%</text>
+<rect x="952" y="453" width="150" height="10" rx="5" fill="#1A2640" stroke="none" stroke-width="1" />
+<text x="1144" y="463" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E6EDF7" text-anchor="end" >0.0%</text>
+<line x1="968.875" y1="449" x2="968.875" y2="467" stroke="#E6EDF7" stroke-width="1.5" opacity="0.6"/>
+<text x="600" y="494" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#E6EDF7" text-anchor="start" >712e6ed8…</text>
+<text x="704" y="494" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >Videira, SC</text>
+<text x="924" y="494" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#E6EDF7" text-anchor="end" >20.8%</text>
+<rect x="952" y="484" width="150" height="10" rx="5" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="952" y="484" width="35.625" height="10" rx="5" fill="#F87171" stroke="none" stroke-width="1" />
+<text x="1144" y="494" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E6EDF7" text-anchor="end" >19.0%</text>
+<line x1="968.875" y1="480" x2="968.875" y2="498" stroke="#E6EDF7" stroke-width="1.5" opacity="0.6"/>
+<text x="600" y="525" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#E6EDF7" text-anchor="start" >6ec1a01e…</text>
+<text x="704" y="525" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >Santos, SP</text>
+<text x="924" y="525" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#E6EDF7" text-anchor="end" >20.0%</text>
+<rect x="952" y="515" width="150" height="10" rx="5" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="952" y="515" width="6.0" height="10" rx="5" fill="#5B8DB8" stroke="none" stroke-width="1" />
+<text x="1144" y="525" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E6EDF7" text-anchor="end" >3.2%</text>
+<line x1="968.875" y1="511" x2="968.875" y2="529" stroke="#E6EDF7" stroke-width="1.5" opacity="0.6"/>
+<text x="600" y="560" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >red = above the 9.0% all-seller rate · white tick = 9.0%</text>
+</svg>

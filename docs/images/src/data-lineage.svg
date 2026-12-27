@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="750" viewBox="0 0 1400 750">
+<defs>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#22304D"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/></marker>
+<marker id="arrd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5D6B84"/></marker>
+</defs>
+<rect x="0" y="0" width="1400" height="750" rx="20" fill="#0B1220"/>
+<rect x="0" y="0" width="1400" height="750" rx="20" fill="url(#dots)" opacity="0.55"/>
+<rect x="0.5" y="0.5" width="1399" height="749" rx="20" fill="none" stroke="#22304D"/>
+<text x="40" y="52" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="start" letter-spacing="2">DATA LINEAGE</text>
+<text x="40" y="86" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#E6EDF7" text-anchor="start" >Every table, every dependency</text>
+<text x="40" y="130" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#D58B4F" text-anchor="start" letter-spacing="1.5">BRONZE · 9 tables</text>
+<text x="40" y="150" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >loaded by Python, 1:1 with CSV</text>
+<text x="400" y="130" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#AEB9CA" text-anchor="start" letter-spacing="1.5">SILVER · 9 models</text>
+<text x="400" y="150" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >dbt staging, 1:1 with Bronze</text>
+<text x="830" y="130" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#E9B949" text-anchor="start" letter-spacing="1.5">GOLD · dims &amp; facts</text>
+<text x="830" y="150" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >dbt, + 1 seed</text>
+<text x="1130" y="130" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#E9B949" text-anchor="start" letter-spacing="1.5">GOLD · marts</text>
+<text x="1130" y="150" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >answer the question</text>
+<g>
+<rect x="40" y="190" width="300" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="40" y="190" width="4" height="40" rx="2" fill="#D58B4F"/>
+<text x="54" y="215" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >olist_customers_dataset</text>
+</g>
+<g>
+<rect x="400" y="190" width="350" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="400" y="190" width="4" height="40" rx="2" fill="#AEB9CA"/>
+<text x="414" y="215" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >stg_olist__customers</text>
+</g>
+<g>
+<rect x="40" y="246" width="300" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="40" y="246" width="4" height="40" rx="2" fill="#D58B4F"/>
+<text x="54" y="271" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >olist_sellers_dataset</text>
+</g>
+<g>
+<rect x="400" y="246" width="350" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="400" y="246" width="4" height="40" rx="2" fill="#AEB9CA"/>
+<text x="414" y="271" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >stg_olist__sellers</text>
+</g>
+<g>
+<rect x="40" y="302" width="300" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="40" y="302" width="4" height="40" rx="2" fill="#D58B4F"/>
+<text x="54" y="327" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >olist_products_dataset</text>
+</g>
+<g>
+<rect x="400" y="302" width="350" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="400" y="302" width="4" height="40" rx="2" fill="#AEB9CA"/>
+<text x="414" y="327" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >stg_olist__products</text>
+</g>
+<g>
+<rect x="40" y="358" width="300" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="40" y="358" width="4" height="40" rx="2" fill="#D58B4F"/>
+<text x="54" y="383" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >product_category_name_translation</text>
+</g>
+<g>
+<rect x="400" y="358" width="350" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="400" y="358" width="4" height="40" rx="2" fill="#AEB9CA"/>
+<text x="414" y="383" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >stg_olist__product_category_translation</text>
+</g>
+<g>
+<rect x="40" y="414" width="300" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="40" y="414" width="4" height="40" rx="2" fill="#D58B4F"/>
+<text x="54" y="439" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >olist_orders_dataset</text>
+</g>
+<g>
+<rect x="400" y="414" width="350" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="400" y="414" width="4" height="40" rx="2" fill="#AEB9CA"/>
+<text x="414" y="439" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >stg_olist__orders</text>
+</g>
+<g>
+<rect x="40" y="470" width="300" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="40" y="470" width="4" height="40" rx="2" fill="#D58B4F"/>
+<text x="54" y="495" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >olist_order_items_dataset</text>
+</g>
+<g>
+<rect x="400" y="470" width="350" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="400" y="470" width="4" height="40" rx="2" fill="#AEB9CA"/>
+<text x="414" y="495" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >stg_olist__order_items</text>
+</g>
+<g>
+<rect x="40" y="526" width="300" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="40" y="526" width="4" height="40" rx="2" fill="#D58B4F"/>
+<text x="54" y="551" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >olist_order_payments_dataset</text>
+</g>
+<g>
+<rect x="400" y="526" width="350" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="400" y="526" width="4" height="40" rx="2" fill="#AEB9CA"/>
+<text x="414" y="551" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >stg_olist__order_payments</text>
+</g>
+<g>
+<rect x="40" y="582" width="300" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="40" y="582" width="4" height="40" rx="2" fill="#D58B4F"/>
+<text x="54" y="607" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >olist_order_reviews_dataset</text>
+</g>
+<g>
+<rect x="400" y="582" width="350" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="400" y="582" width="4" height="40" rx="2" fill="#AEB9CA"/>
+<text x="414" y="607" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >stg_olist__order_reviews</text>
+</g>
+<g opacity="0.45">
+<rect x="40" y="638" width="300" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="40" y="638" width="4" height="40" rx="2" fill="#D58B4F"/>
+<text x="54" y="663" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >olist_geolocation_dataset</text>
+</g>
+<g opacity="0.45">
+<rect x="400" y="638" width="350" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="400" y="638" width="4" height="40" rx="2" fill="#AEB9CA"/>
+<text x="414" y="663" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >stg_olist__geolocation</text>
+</g>
+<g>
+<rect x="830" y="190" width="236" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="830" y="190" width="4" height="40" rx="2" fill="#E9B949"/>
+<text x="844" y="215" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >seed_state_region</text>
+<text x="1056" y="215" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#8B98AE" text-anchor="end" >seed</text>
+</g>
+<g>
+<rect x="830" y="246" width="236" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="830" y="246" width="4" height="40" rx="2" fill="#E9B949"/>
+<text x="844" y="271" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >dim_customers</text>
+</g>
+<g>
+<rect x="830" y="302" width="236" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="830" y="302" width="4" height="40" rx="2" fill="#E9B949"/>
+<text x="844" y="327" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >dim_sellers</text>
+</g>
+<g>
+<rect x="830" y="358" width="236" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="830" y="358" width="4" height="40" rx="2" fill="#E9B949"/>
+<text x="844" y="383" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >dim_products</text>
+</g>
+<g>
+<rect x="830" y="414" width="236" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="830" y="414" width="4" height="40" rx="2" fill="#E9B949"/>
+<text x="844" y="439" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >dim_date</text>
+<text x="1056" y="439" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#8B98AE" text-anchor="end" >date spine</text>
+</g>
+<g>
+<rect x="830" y="498.0" width="236" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="830" y="498.0" width="4" height="40" rx="2" fill="#E9B949"/>
+<text x="844" y="523.0" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >fct_orders</text>
+</g>
+<g>
+<rect x="830" y="582" width="236" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="830" y="582" width="4" height="40" rx="2" fill="#E9B949"/>
+<text x="844" y="607" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >fct_order_items</text>
+</g>
+<g>
+<rect x="1130" y="344.0" width="230" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="1130" y="344.0" width="4" height="40" rx="2" fill="#34D399"/>
+<text x="1144" y="369.0" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >mart_delivery_by_region</text>
+</g>
+<g>
+<rect x="1130" y="540.0" width="230" height="40" rx="9" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="1130" y="540.0" width="4" height="40" rx="2" fill="#34D399"/>
+<text x="1144" y="565.0" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >mart_delivery_by_seller</text>
+</g>
+
+<path d="M340,210.0 C370.0,210.0 370.0,210.0 394,210.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M340,266.0 C370.0,266.0 370.0,266.0 394,266.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M340,322.0 C370.0,322.0 370.0,322.0 394,322.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M340,378.0 C370.0,378.0 370.0,378.0 394,378.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M340,434.0 C370.0,434.0 370.0,434.0 394,434.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M340,490.0 C370.0,490.0 370.0,490.0 394,490.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M340,546.0 C370.0,546.0 370.0,546.0 394,546.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M340,602.0 C370.0,602.0 370.0,602.0 394,602.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M340,658.0 C370.0,658.0 370.0,658.0 394,658.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.25" marker-end="url(#arr)"/>
+
+<path d="M750,210.0 C790.0,210.0 790.0,266.0 824,266.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M750,266.0 C790.0,266.0 790.0,322.0 824,322.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M750,322.0 C790.0,322.0 790.0,378.0 824,378.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M750,378.0 C790.0,378.0 790.0,378.0 824,378.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M750,434.0 C790.0,434.0 790.0,518.0 824,518.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M750,490.0 C790.0,490.0 790.0,518.0 824,518.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M750,546.0 C790.0,546.0 790.0,518.0 824,518.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M750,602.0 C790.0,602.0 790.0,518.0 824,518.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M750,490.0 C790.0,490.0 790.0,602.0 824,602.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M750,434.0 C790.0,434.0 790.0,602.0 824,602.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M1066,266.0 C1098.0,266.0 1098.0,364.0 1124,364.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M1066,518.0 C1098.0,518.0 1098.0,364.0 1124,364.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M1066,322.0 C1098.0,322.0 1098.0,560.0 1124,560.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+
+<path d="M1066,602.0 C1098.0,602.0 1098.0,560.0 1124,560.0" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.75" marker-end="url(#arr)"/>
+<path d="M830,210.0 C796,210.0 796,266.0 824,266.0" fill="none" stroke="#E9B949" stroke-width="1.6" opacity="0.8" marker-end="url(#arr)"/>
+<path d="M830,210.0 C796,210.0 796,322.0 824,322.0" fill="none" stroke="#E9B949" stroke-width="1.6" opacity="0.8" marker-end="url(#arr)"/>
+<path d="M1066,518.0 C1106,518.0 1106,602.0 1072,602.0" fill="none" stroke="#E9B949" stroke-width="1.6" opacity="0.8" marker-end="url(#arr)"/>
+<rect x="40" y="704" width="14" height="14" rx="3" fill="#111A2E" stroke="#22304D" opacity="0.45"/>
+<text x="62" y="716" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >stg_olist__geolocation is cleaned in Silver but not used by Gold</text>
+<text x="1360" y="716" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5D6B84" text-anchor="end" >Generated from the ref() / source() calls in the dbt models</text>
+</svg>
