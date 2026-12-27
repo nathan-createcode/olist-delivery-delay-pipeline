@@ -98,10 +98,10 @@ def hero():
             p.append(f'<line x1="{ax}" y1="{y+ch/2}" x2="{ax+gap-8}" y2="{y+ch/2}" stroke="{CYAN}" stroke-width="2" marker-end="url(#arr)"/>')
 
     # stat strip (top right)
-    stats = [("99,441", "orders"), ("17", "dbt models"), ("88", "data tests"), ("0", "errors")]
-    sx = 700
+    stats = [("99,441", "orders"), ("17", "dbt models"), ("88", "data tests"), ("105", "checks passed")]
+    sx = 676
     for i, (n, l) in enumerate(stats):
-        bx = sx + i * 122
+        bx = sx + i * 130
         p.append(t(bx, 120, n, 26, TEXT, 800))
         p.append(t(bx, 142, l, 12, MUTED, 500))
     save("hero.svg", p)
