@@ -1,0 +1,229 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: "Kalender harian dari 1 Januari 2016 sampai 31 Desember 2018. Satu baris per tanggal."
+    columns:
+      - name: date_day
+        description: "Tanggal kalender."
+        data_tests:
+          - unique
+          - not_null
+      - name: tahun
+        description: "Tahun dari tanggal."
+      - name: kuartal
+        description: "Kuartal, 1 sampai 4."
+      - name: bulan
+        description: "Bulan, 1 sampai 12."
+      - name: hari
+        description: "Tanggal dalam bulan, 1 sampai 31."
+
+  - name: dim_customers
+    description: "Data pelanggan beserta wilayahnya. Satu baris per customer_id."
+    columns:
+      - name: customer_id
+        description: "Kode pelanggan pada satu pesanan. Pesanan berbeda memakai kode berbeda."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_unique_id
+        description: "Kode orangnya, tetap sama walau memesan berkali-kali."
+      - name: customer_zip_code_prefix
+        description: "Awalan kode pos pelanggan."
+      - name: customer_city
+        description: "Kota pelanggan."
+      - name: customer_state
+        description: "Kode dua huruf negara bagian Brasil tempat pelanggan."
+      - name: customer_region
+        description: "Wilayah besar Brasil tempat pelanggan."
+        data_tests:
+          - not_null
+
+  - name: dim_sellers
+    description: "Data penjual beserta wilayahnya. Satu baris per seller_id."
+    columns:
+      - name: seller_id
+        description: "Kode penjual."
+        data_tests:
+          - unique
+          - not_null
+      - name: seller_zip_code_prefix
+        description: "Awalan kode pos penjual."
+      - name: seller_city
+        description: "Kota penjual."
+      - name: seller_state
+        description: "Kode dua huruf negara bagian Brasil tempat penjual."
+      - name: seller_region
+        description: "Wilayah besar Brasil tempat penjual."
+        data_tests:
+          - not_null
+
+  - name: dim_products
+    description: "Data produk. Satu baris per product_id."
+    columns:
+      - name: product_id
+        description: "Kode produk."
+        data_tests:
+          - unique
+          - not_null
+      - name: category
+        description: "Kategori dalam bahasa Inggris. Tanpa terjemahan memakai nama Portugis, tanpa kategori diisi unknown."
+        data_tests:
+          - not_null
+      - name: product_weight_g
+        description: "Berat produk dalam gram."
+      - name: product_length_cm
+        description: "Panjang produk dalam sentimeter."
+      - name: product_height_cm
+        description: "Tinggi produk dalam sentimeter."
+      - name: product_width_cm
+        description: "Lebar produk dalam sentimeter."
+
+  - name: fct_orders
+    description: "Fakta pesanan: status pengiriman, nilai uang, dan ulasan. Satu baris per order_id."
+    columns:
+      - name: order_id
+        description: "Kode pesanan."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Kode pelanggan pada pesanan ini."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: order_status
+        description: "Status pesanan, misalnya delivered atau canceled."
+      - name: purchase_date
+        description: "Tanggal pembelian."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: estimated_date
+        description: "Tanggal estimasi tiba."
+      - name: delivered_date
+        description: "Tanggal diterima pelanggan. Kosong bila tidak tercatat."
+      - name: delay_days
+        description: "{{ doc('delay_days') }}"
+      - name: is_late
+        description: "{{ doc('is_late') }}"
+      - name: has_timestamp_anomaly
+        description: "{{ doc('has_timestamp_anomaly') }}"
+      - name: item_count
+        description: "Jumlah barang dalam pesanan. Nol bila tidak ada data barang."
+      - name: total_price
+        description: "Jumlah harga barang, dalam real Brasil. Kosong bila tidak ada data barang."
+      - name: total_freight
+        description: "Jumlah ongkos kirim, dalam real Brasil. Kosong bila tidak ada data barang."
+      - name: total_payment
+        description: "Jumlah seluruh pembayaran, dalam real Brasil. Kosong bila tidak ada data pembayaran."
+      - name: review_score
+        description: "Nilai ulasan terbaru, 1 sampai 5. Kosong bila tidak ada ulasan."
+
+  - name: fct_order_items
+    description: "Fakta barang pesanan. Satu baris per pasangan order_id dan order_item_id."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - order_id
+              - order_item_id
+    columns:
+      - name: order_id
+        description: "Kode pesanan."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fct_orders')
+                field: order_id
+      - name: order_item_id
+        description: "Nomor urut barang di dalam satu pesanan."
+      - name: product_id
+        description: "Kode produk."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_id
+      - name: seller_id
+        description: "Kode penjual barang ini. Satu pesanan bisa punya beberapa penjual."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_sellers')
+                field: seller_id
+      - name: shipping_limit_date
+        description: "Batas waktu penjual menyerahkan barang ke kurir."
+      - name: price
+        description: "Harga barang, dalam real Brasil."
+      - name: freight_value
+        description: "Ongkos kirim barang, dalam real Brasil."
+      - name: customer_id
+        description: "Kode pelanggan pada pesanan ini."
+      - name: purchase_date
+        description: "Tanggal pembelian."
+      - name: is_late
+        description: "{{ doc('is_late') }}"
+      - name: is_late_handover
+        description: "{{ doc('is_late_handover') }}"
+
+  - name: mart_delivery_by_seller
+    description: "Ringkasan keterlambatan per penjual. Satu baris per seller_id."
+    columns:
+      - name: seller_id
+        description: "Kode penjual."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_sellers')
+                field: seller_id
+      - name: seller_city
+        description: "Kota penjual."
+      - name: seller_state
+        description: "Kode negara bagian penjual."
+      - name: seller_region
+        description: "Wilayah besar Brasil tempat penjual."
+      - name: total_orders
+        description: "Jumlah pesanan yang memuat barang penjual ini."
+      - name: evaluated_orders
+        description: "Jumlah pesanan yang tanggal terimanya tercatat."
+      - name: late_orders
+        description: "Jumlah pesanan yang terlambat sampai."
+      - name: handover_evaluated
+        description: "Jumlah pesanan yang ketepatan serah ke kurirnya bisa dinilai."
+      - name: handover_late
+        description: "Jumlah pesanan yang terlambat diserahkan ke kurir."
+      - name: late_rate
+        description: "{{ doc('late_rate') }}"
+      - name: handover_late_rate
+        description: "Pesanan terlambat serah dibagi pesanan yang bisa dinilai serahnya, pecahan 0 sampai 1."
+      - name: meets_min_orders
+        description: "Benar (true) bila pesanan yang bisa dinilai minimal 30, sehingga layak masuk peringkat."
+
+  - name: mart_delivery_by_region
+    description: "Ringkasan keterlambatan per negara bagian pelanggan. Satu baris per customer_state."
+    columns:
+      - name: customer_state
+        description: "Kode negara bagian pelanggan."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_region
+        description: "Wilayah besar Brasil tempat pelanggan."
+        data_tests:
+          - not_null
+      - name: total_orders
+        description: "Jumlah seluruh pesanan."
+      - name: evaluated_orders
+        description: "Jumlah pesanan yang tanggal terimanya tercatat."
+      - name: late_orders
+        description: "Jumlah pesanan yang terlambat sampai."
+      - name: late_rate
+        description: "{{ doc('late_rate') }}"

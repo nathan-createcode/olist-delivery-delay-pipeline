@@ -11,6 +11,9 @@ clean-targets: ["target", "dbt_packages"]
 
 vars:
   bronze_schema: "bronze"
+  gold_date_start: 2016-01-01
+  gold_date_end: 2019-01-01
+  min_orders_for_ranking: 30
 
 models:
   olist_pipeline:
@@ -22,3 +25,11 @@ models:
       +materialized: table
       +schema: gold
       +tags: ["gold"]
+
+seeds:
+  olist_pipeline:
+    +schema: gold
+    +tags: ["gold"]
+    +column_types:
+      state_code: text
+      region: text

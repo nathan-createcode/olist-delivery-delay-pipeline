@@ -1,0 +1,24 @@
+version: 2
+
+seeds:
+  - name: seed_state_region
+    description: "Pemetaan kode negara bagian Brasil ke region menurut IBGE."
+    columns:
+      - name: state_code
+        description: "Kode dua huruf negara bagian Brasil."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: region
+        description: "Nama wilayah besar Brasil. Sumber: layanan data (API) resmi IBGE, lembaga statistik Brasil."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "Norte"
+                  - "Nordeste"
+                  - "Centro-Oeste"
+                  - "Sudeste"
+                  - "Sul"
