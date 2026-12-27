@@ -1,186 +1,205 @@
-# supply-chain-pipeline
+<p align="center">
+  <img src="docs/images/hero.png" alt="Olist Data Pipeline: an end-to-end medallion pipeline on PostgreSQL and dbt" width="100%">
+</p>
 
-Project portofolio Data Engineer #1: pipeline data end-to-end dengan dataset
-Olist Brazilian E-Commerce. Tahap 1 (Bronze layer), Tahap 2 (Silver layer),
-dan Tahap 3 (Gold layer) sudah selesai.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/PostgreSQL-18-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 18">
+  <img src="https://img.shields.io/badge/dbt--core-1.12-FF694B?style=flat-square&logo=dbt&logoColor=white" alt="dbt-core 1.12">
+  <img src="https://img.shields.io/badge/pandas-3.0-150458?style=flat-square&logo=pandas&logoColor=white" alt="pandas 3.0">
+  <img src="https://img.shields.io/badge/dbt%20build-105%20pass%20%C2%B7%201%20warn%20%C2%B7%200%20error-2EA44F?style=flat-square" alt="dbt build: 105 pass, 1 warn, 0 error">
+  <img src="https://img.shields.io/badge/pytest-6%20passed-2EA44F?style=flat-square&logo=pytest&logoColor=white" alt="pytest: 6 passed">
+</p>
 
-## Bronze Layer (Stage 1)
+## The problem
 
-Mengunduh dataset Olist Brazilian E-Commerce dari Kaggle dan memuatnya
-apa adanya (sebagai teks) ke schema `bronze` di PostgreSQL, sebagai
-fondasi pipeline Silver/Gold di tahap berikutnya.
+[Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), a Brazilian
+e-commerce marketplace, tells customers to expect their order in about **24 days**.
+It usually arrives in **12**. More than nine in ten orders beat the promise.
 
-### Arsitektur
+So why care about late deliveries at all? Because the few that miss the date
+**wreck the reviews**. An order that arrives more than a week early averages 4.3 stars. One that arrives
+more than a week late averages 1.7, and four in five of those customers give 1 or 2 stars.
+
+<img src="docs/images/stakes.png" alt="Promised 24.4 days, delivered in 12.5; average review falls from 4.32 to 1.70 as delays grow" width="100%">
+
+That turns a vague worry into one concrete question:
+
+> ### Which orders, sellers, and regions are late most often?
+
+## Building the evidence
+
+The raw data is 9 CSV files with no types, duplicates, and odd timestamps. Before
+answering anything, I built a pipeline I could trust: Python loads the files as-is
+(**Bronze**), dbt cleans them (**Silver**), and dbt models them into a star schema with the
+business rules (**Gold**).
+
+<img src="docs/images/architecture.png" alt="Architecture: Kaggle source, Bronze, Silver, Gold, and analysis" width="100%">
+
+Every table and every dependency, as dbt sees them:
+
+<img src="docs/images/data-lineage.png" alt="Lineage of every Bronze table, Silver model, and Gold model" width="100%">
+
+The Gold layer is a star schema with two facts: one row per order, and one row per item,
+so multi-item orders are never counted twice.
+
+<img src="docs/images/star-schema.png" alt="Star schema with fct_orders, fct_order_items, and four dimensions" width="100%">
+
+An order is **late** when it reaches the customer after the estimated date, compared by
+calendar day (`delay_days > 0`). Full definitions: [gold-design.md](docs/gold-design.md).
+
+## What the data says
+
+Overall, **6,535 of 96,476** orders that reached the customer were late: **6.8%**.
+That average hides three stories.
+
+### 1. Where: the Nordeste, and one state in particular
+
+<img src="docs/images/findings.png" alt="Late rate by region, and three states with different rate and volume stories" width="100%">
+
+The Nordeste is late **12.7%** of the time, more than twice the Sul (5.9%). But a high
+rate is not the same as a big problem: Alagoas has the highest rate (21.4%) on only 397
+orders, while São Paulo has the **most** late orders (1,820) at a low rate. **Rio de Janeiro
+is high on both**, which makes it a good first place to look.
+
+### 2. When: late deliveries come in waves
+
+<img src="docs/images/when.png" alt="Monthly late rate with peaks in November 2017, February 2018, and March 2018" width="100%">
+
+Most months sit below the average, then the rate jumps: **12.4%** in November 2017, the
+busiest month in the data (7,544 orders), and **19.0%** in March 2018. The data shows
+*when* this happened, not *why*.
+
+### 3. Who: the seller, or the carrier?
+
+<img src="docs/images/who.png" alt="Late rate by handover timing, and the top 10 sellers with their late-handover rate" width="100%">
+
+When a seller hands the parcel to the carrier late, the order is late **20.8%** of the
+time, against 5.4% when the handover is on time. Yet **72% of all late orders were handed
+over on time**: most of the delay builds up after the parcel leaves the seller. Among the
+worst sellers, both patterns exist. One hands over 73.8% of its orders late; another
+hands over none late and is still late 20.9% of the time.
+
+### And what does *not* matter much: the product
+
+Among categories with at least 500 orders, even the worst one (office furniture) is late
+only **8.1%** of the time, close to the 6.8% average. What is inside the box barely changes
+whether it arrives on time.
+
+> [!NOTE]
+> These are associations, not proven causes. 2,965 orders never reached the customer and
+> have no delivery date, so they are not counted as late; the real delivery problem may be
+> larger than 6.8%. Every number above comes from a query in [`dbt/analyses/`](dbt/analyses).
+
+## Why these numbers can be trusted
+
+<img src="docs/images/data-quality.png" alt="Tests and checks at the Bronze, Silver, and Gold layers" width="100%">
+
+I also **broke the pipeline on purpose**. Changing the late rule from `> 0` to `>= 0`
+still built every table without a single error, but the business test caught
+**1,292** wrongly flagged orders. That is exactly the number of orders that arrive on the
+estimated day. Removing the "latest review per order" filter grew `fct_orders` from 99,441
+to 99,992 rows, and the uniqueness and money-total tests both failed. Both exercises are
+written up in the [error log](docs/error-log.md).
+
+## Where I would look first
+
+- **Rio de Janeiro and the Nordeste routes:** the highest volume of late orders sits in RJ,
+  and the highest rates sit in the Nordeste.
+- **Sellers with frequent late handovers:** for some top sellers, more than half of their
+  orders leave late, which is something the seller can fix.
+- **The peak months:** whatever happened in November 2017 and February–March 2018 is
+  worth asking the operations team about.
+
+## Key design decisions
+
+- **Bronze keeps everything as text,** so pandas cannot guess types wrong (zip codes keep their leading zeros). [ADR 0001](docs/adr/0001-bronze-layer-design.md)
+- **Silver removes only exact duplicates.** Odd timestamps and duplicate keys are flagged, not deleted, because dropping data is a business decision for Gold. [ADR 0002](docs/adr/0002-silver-layer-design.md)
+- **Gold has two facts, per order and per item,** and reduces side tables to one row per order before joining (latest review, summed payments), to prevent fan-out. [ADR 0003](docs/adr/0003-gold-layer-design.md)
+- **Rankings need at least 30 evaluable orders,** so a seller with 1 late order out of 1 does not top the list at 100%.
+
+## Scope: what I deliberately left out
+
+A tool is added only when the problem needs it as much as it needs Python, SQL, dbt, and PostgreSQL.
+
+| Tool | Why not in this project |
+|---|---|
+| PySpark / Databricks | Would repeat the dbt transformations on a small dataset |
+| S3 + Athena | Would only move results that PostgreSQL already answers |
+| Airflow | Scheduling a static dataset would be practice only |
+| Kafka | Streaming would be artificial (a replay of static files) |
+| Floci / Terraform | Dropped together with the AWS stage |
+
+<details>
+<summary><b>Run it locally</b></summary>
+
+<br>
+
+Requires Python 3.12 and PostgreSQL 18. The dataset is public, so no Kaggle token is needed.
+Commands are for PowerShell, run from the project root.
+
+1. **Database (once).** As a PostgreSQL superuser, run `sql/00_setup.sql` after replacing
+   `<PASSWORD>`. Lines 1–2 create the role `data_engineer` and the database
+   `supply_chain_data_pipeline`; connect to that database, then run line 3 to create the
+   `bronze` schema. For the `prod` target, also run `sql/01_prod_schemas.sql`.
+2. **Environment.**
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+3. **Credentials.** Copy `.env.example` to `.env` and fill in `DB_HOST`, `DB_PORT`,
+   `DB_NAME`, `DB_USER`, and `DB_PASSWORD`.
+4. **Bronze.**
+   ```powershell
+   python -m src.main
+   python -m scripts.reconcile   # optional: compare CSV and table row counts
+   ```
+5. **Silver and Gold.**
+   ```powershell
+   cd dbt
+   dotenv -f ..\.env run -- dbt deps
+   dotenv -f ..\.env run -- dbt build --select tag:silver tag:gold                 # dev
+   dotenv -f ..\.env run -- dbt build --select tag:silver tag:gold --target prod   # prod
+   ```
+6. **The story queries.** `dotenv -f ..\.env run -- dbt compile --select path:analyses`,
+   then run the compiled SQL from `dbt/target/compiled/olist_pipeline/analyses/`.
+7. **Unit tests** (from the project root): `python -m pytest -v`
+
+</details>
+
+<details>
+<summary><b>Repository structure</b></summary>
+
+<br>
 
 ```
-Kaggle (olistbr/brazilian-ecommerce)
-   ↓ kagglehub
-data/raw/*.csv (9 file)
-   ↓ pandas (baca per potongan 50.000 baris, semua kolom sebagai teks)
-   ↓ + kolom metadata (_source_file, _ingested_at)
-PostgreSQL: schema bronze (9 tabel, full refresh)
+supply-chain-pipeline/
+├── src/              Bronze pipeline: config, logger, download, reader, loader, main
+├── scripts/          reconcile.py: CSV vs. table row counts
+├── tests/            pytest unit tests
+├── sql/              database and schema setup
+├── dbt/
+│   ├── models/silver/olist/   9 staging models
+│   ├── models/gold/           4 dims, 2 facts, 2 marts
+│   ├── seeds/                 seed_state_region.csv
+│   ├── analyses/              the 9 queries behind "What the data says"
+│   ├── macros/                cleaning and schema-name macros
+│   └── tests/                 custom data tests
+└── docs/             design notes, ADRs, logs, images
 ```
 
-### Prasyarat
+</details>
 
-- Python 3.12
-- PostgreSQL 18.4
-- Dataset publik, tidak butuh token Kaggle
+## Documentation
 
-### Cara menjalankan
+| Document | What it covers |
+|---|---|
+| [ADR 0001](docs/adr/0001-bronze-layer-design.md) · [0002](docs/adr/0002-silver-layer-design.md) · [0003](docs/adr/0003-gold-layer-design.md) | Design decisions per layer |
+| [silver-profiling.md](docs/silver-profiling.md) | Profiling of the raw data before cleaning |
+| [silver-test-decisions.md](docs/silver-test-decisions.md) | Every Silver test that did not fully pass, and why |
+| [gold-design.md](docs/gold-design.md) | Business definitions, grain, and detailed findings |
+| [verification-log.md](docs/verification-log.md) | Bronze reconciliation, idempotency, and failure tests |
+| [error-log.md](docs/error-log.md) | Real errors and deliberate failure exercises, with fixes |
 
-1. Siapkan database (sekali saja). Buka `sql/00_setup.sql`, ganti
-   `<PASSWORD>` dengan password pilihanmu, lalu jalankan dengan akun
-   superuser PostgreSQL:
-   - Baris 1 dan 2 membuat role `data_engineer` dan database
-     `supply_chain_data_pipeline`.
-   - Pindah koneksi ke database `supply_chain_data_pipeline`, lalu
-     jalankan baris 3 untuk membuat schema `bronze`.
-2. Buat virtual environment dan aktifkan (PowerShell):
-   `python -m venv .venv` lalu `.venv\Scripts\Activate.ps1`
-3. Pasang dependensi: `pip install -r requirements.txt`
-4. Salin `.env.example` menjadi `.env`, lalu isi `DB_HOST`, `DB_PORT`,
-   `DB_NAME`, `DB_USER`, dan `DB_PASSWORD`. Password harus sama dengan
-   yang kamu pakai di langkah 1.
-5. Jalankan pipeline dari folder utama: `python -m src.main`
-
-### Hasil
-
-Sembilan tabel di schema `bronze`. Jumlah baris tiap tabel sama dengan
-file CSV-nya (direkonsiliasi dengan `python -m scripts.reconcile`).
-
-| Tabel                             | Jumlah baris |
-| --------------------------------- | ------------ |
-| olist_customers_dataset           | 99.441       |
-| olist_geolocation_dataset         | 1.000.163    |
-| olist_order_items_dataset         | 112.650      |
-| olist_order_payments_dataset      | 103.886      |
-| olist_order_reviews_dataset       | 99.224       |
-| olist_orders_dataset              | 99.441       |
-| olist_products_dataset            | 32.951       |
-| olist_sellers_dataset             | 3.095        |
-| product_category_name_translation | 71           |
-
-Setiap tabel punya dua kolom tambahan: `_source_file` (nama file asal) dan
-`_ingested_at` (waktu muat, UTC).
-
-### Tes
-
-Jalankan dari folder utama: `python -m pytest -v`
-
-Tes unit mencakup pembuatan nama tabel, penambahan kolom metadata,
-pemuatan konfigurasi, dan validasi file hasil unduhan.
-
-### Verifikasi
-
-Lihat `docs/verification-log.md` untuk hasil rekonsiliasi baris,
-pemeriksaan tipe data, uji idempotensi, dan uji kegagalan.
-
-### Struktur folder
-
-| Folder     | Isi                                                                      |
-| ---------- | ------------------------------------------------------------------------ |
-| `src/`     | Kode pipeline (config, logger, reader, download, database, loader, main) |
-| `scripts/` | Skrip bantu, misalnya `reconcile.py`                                     |
-| `tests/`   | Tes otomatis dengan pytest                                               |
-| `docs/`    | Dokumentasi dan log verifikasi                                           |
-| `sql/`     | Skrip SQL penyiapan database dan schema                                  |
-| `dbt/`     | Project dbt untuk lapisan Silver dan Gold (model, seed, macro, tes)      |
-
-## Silver Layer (Stage 2)
-
-Lapisan Silver membersihkan dan menyeragamkan 9 tabel Bronze (data mentah) dengan **dbt**
-(dbt-core 1.12, adapter PostgreSQL) menjadi 9 model staging `stg_olist__*`.
-Silver tidak memuat logika bisnis.
-
-### Arsitektur
-```
-bronze (9 tabel mentah, kolom data bertipe teks)
-   ↓ dbt: source('olist', ...)
-silver (9 model stg_olist__*, bertipe dan bersih, 1:1 dengan sumber)
-```
-- Target `dev` menulis ke schema `dev_silver`; target `prod` menulis ke schema `silver`.
-- Standar kebersihan dan alasan desain: [ADR 0002](docs/adr/0002-silver-layer-design.md).
-
-![Lineage Bronze ke Silver](docs/images/silver-lineage.png)
-
-### Cara menjalankan
-Perintah berikut untuk PowerShell, dengan virtual environment aktif dan file `.env` terisi.
-
-```powershell
-python -m src.main                                    # isi Bronze (dari folder utama)
-cd dbt
-dotenv -f ..\.env run -- dbt deps                     # pasang package dbt
-dotenv -f ..\.env run -- dbt build --select tag:silver   # dev
-dotenv -f ..\.env run -- dbt build --select tag:silver --target prod
-```
-
-### Kualitas data
-- `dbt build` menjalankan 9 model dan 55 tes data: 54 tes lulus, 1 peringatan, 0 error.
-- Peringatan: 13 produk memiliki kategori yang tidak ada di tabel terjemahan
-  (`pc_gamer` dan `portateis_cozinha_e_preparadores_de_alimentos`).
-- Ulasan: `review_id` saja tidak unik, sehingga kunci tabel adalah pasangan `review_id` dan `order_id`.
-- Geolokasi: 261.831 baris duplikat persis dibuang (1.000.163 menjadi 738.332 baris).
-- Pesanan: 1.382 pesanan dengan urutan waktu yang janggal ditandai, tidak dibuang.
-- Rincian keputusan tes: [silver-test-decisions.md](docs/silver-test-decisions.md).
-
-## Gold Layer (Stage 3)
-
-Lapisan Gold menjawab satu pertanyaan bisnis: **pesanan, seller, dan wilayah mana yang
-paling sering terlambat?** Berbeda dengan Silver, Gold memuat logika bisnis: aturan
-telat, penggabungan antartabel, dan peringkat.
-
-### Arsitektur
-```
-silver (8 model stg_olist__*) + seed seed_state_region (27 negara bagian → 5 region)
-   ↓ dbt: ref(...)
-gold (4 dimensi + 2 fakta → 2 mart)
-```
-
-| Kelompok | Model | Satu baris per |
-|---|---|---|
-| Dimensi | `dim_date`, `dim_customers`, `dim_sellers`, `dim_products` | tanggal, pelanggan, seller, produk |
-| Fakta | `fct_orders` | pesanan |
-| Fakta | `fct_order_items` | barang dalam pesanan |
-| Mart | `mart_delivery_by_seller` | seller |
-| Mart | `mart_delivery_by_region` | negara bagian pelanggan |
-
-- Target `dev` menulis ke schema `dev_gold`; target `prod` menulis ke schema `gold`.
-- Definisi istilah dan aturan bisnis: [gold-design.md](docs/gold-design.md).
-- Alasan desain: [ADR 0003](docs/adr/0003-gold-layer-design.md).
-
-![Lineage Silver ke Gold](docs/images/gold-lineage.png)
-
-### Cara menjalankan
-Bronze harus sudah terisi (lihat Stage 1). Perintah untuk PowerShell, dengan virtual
-environment aktif dan file `.env` terisi.
-
-```powershell
-cd dbt
-dotenv -f ..\.env run -- dbt deps
-dotenv -f ..\.env run -- dbt build --select tag:silver tag:gold                 # dev
-dotenv -f ..\.env run -- dbt build --select tag:silver tag:gold --target prod
-```
-
-### Kualitas data
-- Gold: 8 model, 1 seed, dan 33 tes data. Semua tes Gold lulus.
-- Build Silver dan Gold di target `dev`: 106 langkah (17 model, 1 seed, 88 tes data),
-  105 lulus, 1 peringatan, 0 error, sekitar 25 detik. Peringatan berasal dari Silver
-  (13 produk tanpa terjemahan kategori).
-- Tes khusus Gold: `assert_gold_is_late_consistent` (aturan telat),
-  `assert_gold_amounts_match` (total uang sama dengan Silver), dan
-  `assert_gold_row_counts_match` (kecocokan jumlah baris).
-
-### Temuan
-- Tingkat telat keseluruhan: **6,8%** (6.535 dari 96.476 pesanan yang bisa dinilai).
-- Negara bagian tertinggi: **AL** (Nordeste), 21,4% (85 dari 397). Tiga teratas
-  (AL, MA, SE) semuanya di wilayah Nordeste.
-- Seller tertinggi (minimal 30 pesanan): `ede0c036…` dari Ribeirao Preto (SP),
-  32,6% (14 dari 43).
-- Rincian dan cara membaca hasil: [gold-design.md](docs/gold-design.md).
-
-### Keterbatasan
-- Pesanan yang tidak pernah sampai (2.965 pesanan tanpa tanggal terima) tidak
-  terhitung telat, sehingga masalah pengiriman sebenarnya bisa lebih besar.
-- Keterlambatan seller ikut dipengaruhi kurir. Kolom `is_late_handover` membantu
-  memisahkannya, tetapi tidak sepenuhnya.
+<sub>The docs are written in Indonesian. Dataset: Brazilian E-Commerce Public Dataset by Olist, on Kaggle.</sub>

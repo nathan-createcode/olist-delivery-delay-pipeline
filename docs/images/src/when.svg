@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470">
+<defs>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#22304D"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/></marker>
+<marker id="arrd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5D6B84"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="470" rx="20" fill="#0B1220"/>
+<rect x="0" y="0" width="1200" height="470" rx="20" fill="url(#dots)" opacity="0.55"/>
+<rect x="0.5" y="0.5" width="1199" height="469" rx="20" fill="none" stroke="#22304D"/>
+<text x="40" y="52" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="start" letter-spacing="2">WHEN</text>
+<text x="40" y="86" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#E6EDF7" text-anchor="start" >Late deliveries come in waves</text>
+<line x1="96" y1="380.0" x2="1150" y2="380.0" stroke="#22304D" stroke-width="1"/>
+<text x="84" y="384.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#5D6B84" text-anchor="end" >0%</text>
+<line x1="96" y1="320.0" x2="1150" y2="320.0" stroke="#22304D" stroke-width="1"/>
+<text x="84" y="324.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#5D6B84" text-anchor="end" >5%</text>
+<line x1="96" y1="260.0" x2="1150" y2="260.0" stroke="#22304D" stroke-width="1"/>
+<text x="84" y="264.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#5D6B84" text-anchor="end" >10%</text>
+<line x1="96" y1="200.0" x2="1150" y2="200.0" stroke="#22304D" stroke-width="1"/>
+<text x="84" y="204.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#5D6B84" text-anchor="end" >15%</text>
+<line x1="96" y1="140.0" x2="1150" y2="140.0" stroke="#22304D" stroke-width="1"/>
+<text x="84" y="144.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#5D6B84" text-anchor="end" >20%</text>
+<line x1="96" y1="298.4" x2="1150" y2="298.4" stroke="#F87171" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="1150" y="290.4" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#F87171" text-anchor="end" >overall 6.8%</text>
+<polygon points="96.0,380.0 96.0,345.2 151.4736842105263,344.0 206.94736842105263,324.8 262.42105263157896,300.8 317.89473684210526,344.0 373.36842105263156,344.0 428.8421052631579,346.4 484.3157894736842,345.2 539.7894736842105,327.2 595.2631578947369,329.6 650.7368421052631,231.2 706.2105263157895,290.0 761.6842105263158,311.6 817.1578947368421,210.8 872.6315789473684,152.0 928.1052631578947,326.0 983.578947368421,300.8 1039.0526315789475,365.6 1094.5263157894738,339.2 1150.0,305.6 1150.0,380.0" fill="#E9B949" opacity="0.10"/>
+<polyline points="96.0,345.2 151.4736842105263,344.0 206.94736842105263,324.8 262.42105263157896,300.8 317.89473684210526,344.0 373.36842105263156,344.0 428.8421052631579,346.4 484.3157894736842,345.2 539.7894736842105,327.2 595.2631578947369,329.6 650.7368421052631,231.2 706.2105263157895,290.0 761.6842105263158,311.6 817.1578947368421,210.8 872.6315789473684,152.0 928.1052631578947,326.0 983.578947368421,300.8 1039.0526315789475,365.6 1094.5263157894738,339.2 1150.0,305.6" fill="none" stroke="#E9B949" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="96.0" cy="345.2" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="151.4736842105263" cy="344.0" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="206.94736842105263" cy="324.8" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="262.42105263157896" cy="300.8" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="317.89473684210526" cy="344.0" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="373.36842105263156" cy="344.0" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="428.8421052631579" cy="346.4" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="484.3157894736842" cy="345.2" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="539.7894736842105" cy="327.2" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="595.2631578947369" cy="329.6" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="650.7368421052631" cy="231.2" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="706.2105263157895" cy="290.0" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="761.6842105263158" cy="311.6" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="817.1578947368421" cy="210.8" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="872.6315789473684" cy="152.0" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="928.1052631578947" cy="326.0" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="983.578947368421" cy="300.8" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="1039.0526315789475" cy="365.6" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="1094.5263157894738" cy="339.2" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<circle cx="1150.0" cy="305.6" r="4.5" fill="#E9B949" stroke="#0B1220" stroke-width="2"/>
+<text x="650.7368421052631" y="217.2" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#E6EDF7" text-anchor="middle" >Nov 2017 · 12.4%</text>
+<text x="803.1578947368421" y="196.8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#E6EDF7" text-anchor="end" >Feb 2018 · 14.1%</text>
+<text x="872.6315789473684" y="138.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#E6EDF7" text-anchor="middle" >Mar 2018 · 19.0%</text>
+<text x="96.0" y="404" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="middle" >Jan 17</text>
+<text x="206.94736842105263" y="404" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="middle" >Mar 17</text>
+<text x="317.89473684210526" y="404" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="middle" >May 17</text>
+<text x="428.8421052631579" y="404" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="middle" >Jul 17</text>
+<text x="539.7894736842105" y="404" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="middle" >Sep 17</text>
+<text x="650.7368421052631" y="404" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="middle" >Nov 17</text>
+<text x="761.6842105263158" y="404" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="middle" >Jan 18</text>
+<text x="872.6315789473684" y="404" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="middle" >Mar 18</text>
+<text x="983.578947368421" y="404" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="middle" >May 18</text>
+<text x="1094.5263157894738" y="404" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="middle" >Jul 18</text>
+<text x="1150.0" y="404" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="middle" >Aug 18</text>
+<text x="96" y="446" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5D6B84" text-anchor="start" >Late rate by purchase month. Months with fewer than 100 evaluable orders (and Oct 2016, 0.7%) are left out.</text>
+</svg>

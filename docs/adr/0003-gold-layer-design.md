@@ -26,9 +26,12 @@ butuh definisi telat yang konsisten dan tabel yang aman digabung tanpa baris ber
   oleh `review_id`).
 - Kategori produk memakai nama bahasa Inggris. Jika tidak ada terjemahan, dipakai
   nama Portugis. Jika kosong, diisi `unknown`.
-- Peringkat seller dan wilayah hanya untuk yang punya minimal 30 pesanan.
+- Peringkat seller hanya untuk yang punya minimal 30 pesanan yang bisa dinilai.
 - Target `dev` dan `prod` dipisah dengan macro yang sama seperti Silver
   (`dev_gold` dan `gold`).
+- Analisis lanjutan (review, waktu, region, serah ke kurir, kategori) disimpan sebagai
+  9 file di `dbt/analyses/`, bukan sebagai model baru. Query-nya tersimpan di repo dan
+  diperiksa saat `dbt compile`, tanpa menambah tabel, tes, atau beban build.
 
 ## Alternatif yang dipertimbangkan
 - Satu fakta per item saja: ditolak, karena nilai dan status pesanan multi-item
@@ -40,6 +43,8 @@ butuh definisi telat yang konsisten dan tabel yang aman digabung tanpa baris ber
 - Peringkat tanpa batas minimal pesanan: ditolak, karena seller dengan sangat sedikit
   pesanan bisa mendapat persentase ekstrem (misalnya 1 dari 1 menjadi 100%).
 - Geolocation di Gold: ditunda, karena negara bagian sudah cukup untuk pertanyaan ini.
+- Model mart baru untuk setiap analisis: ditolak, karena semua pertanyaan bisa dijawab dari
+  tabel Gold yang ada, dan model baru menambah tes serta dokumentasi tanpa data baru.
 
 ## Konsekuensi
 - Semua model disimpan sebagai `table` dan dibangun ulang penuh tiap run. Build

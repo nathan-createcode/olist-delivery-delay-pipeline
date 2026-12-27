@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+<defs>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#22304D"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/></marker>
+<marker id="arrd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5D6B84"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="600" rx="20" fill="#0B1220"/>
+<rect x="0" y="0" width="1200" height="600" rx="20" fill="url(#dots)" opacity="0.55"/>
+<rect x="0.5" y="0.5" width="1199" height="599" rx="20" fill="none" stroke="#22304D"/>
+<text x="40" y="52" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="start" letter-spacing="2">WHERE</text>
+<text x="40" y="86" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#E6EDF7" text-anchor="start" >The Nordeste is late twice as often as the Sul</text>
+<rect x="32" y="120" width="560" height="450" rx="16" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<text x="60" y="164" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#38BDF8" text-anchor="start" letter-spacing="1.5">LATE RATE BY REGION</text>
+<text x="60" y="186" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >late / evaluable orders, by customer region</text>
+<text x="60" y="232" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#E6EDF7" text-anchor="start" >Nordeste</text>
+<text x="190" y="232" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5D6B84" text-anchor="start" >9 states</text>
+<text x="564" y="232" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#E6EDF7" text-anchor="end" >12.7%</text>
+<text x="502" y="232" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="end" >1,150 / 9,044</text>
+<rect x="60" y="244" width="504" height="12" rx="6" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="60" y="244" width="457.19999999999993" height="12" rx="6" fill="#E9B949" stroke="none" stroke-width="1" />
+<line x1="304.79999999999995" y1="240" x2="304.79999999999995" y2="260" stroke="#F87171" stroke-width="2.5" stroke-linecap="round"/>
+<text x="60" y="296" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#E6EDF7" text-anchor="start" >Norte</text>
+<text x="190" y="296" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5D6B84" text-anchor="start" >7 states</text>
+<text x="564" y="296" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#E6EDF7" text-anchor="end" >8.6%</text>
+<text x="502" y="296" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="end" >154 / 1,796</text>
+<rect x="60" y="308" width="504" height="12" rx="6" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="60" y="308" width="309.59999999999997" height="12" rx="6" fill="#8C7640" stroke="none" stroke-width="1" />
+<line x1="304.79999999999995" y1="304" x2="304.79999999999995" y2="324" stroke="#F87171" stroke-width="2.5" stroke-linecap="round"/>
+<text x="60" y="360" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#E6EDF7" text-anchor="start" >Centro-Oeste</text>
+<text x="190" y="360" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5D6B84" text-anchor="start" >4 states</text>
+<text x="564" y="360" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#E6EDF7" text-anchor="end" >6.5%</text>
+<text x="502" y="360" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="end" >367 / 5,624</text>
+<rect x="60" y="372" width="504" height="12" rx="6" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="60" y="372" width="234.0" height="12" rx="6" fill="#8C7640" stroke="none" stroke-width="1" />
+<line x1="304.79999999999995" y1="368" x2="304.79999999999995" y2="388" stroke="#F87171" stroke-width="2.5" stroke-linecap="round"/>
+<text x="60" y="424" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#E6EDF7" text-anchor="start" >Sudeste</text>
+<text x="190" y="424" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5D6B84" text-anchor="start" >4 states</text>
+<text x="564" y="424" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#E6EDF7" text-anchor="end" >6.1%</text>
+<text x="502" y="424" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="end" >4,049 / 66,198</text>
+<rect x="60" y="436" width="504" height="12" rx="6" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="60" y="436" width="219.59999999999997" height="12" rx="6" fill="#8C7640" stroke="none" stroke-width="1" />
+<line x1="304.79999999999995" y1="432" x2="304.79999999999995" y2="452" stroke="#F87171" stroke-width="2.5" stroke-linecap="round"/>
+<text x="60" y="488" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#E6EDF7" text-anchor="start" >Sul</text>
+<text x="190" y="488" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5D6B84" text-anchor="start" >3 states</text>
+<text x="564" y="488" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#E6EDF7" text-anchor="end" >5.9%</text>
+<text x="502" y="488" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="end" >815 / 13,814</text>
+<rect x="60" y="500" width="504" height="12" rx="6" fill="#1A2640" stroke="none" stroke-width="1" />
+<rect x="60" y="500" width="212.40000000000003" height="12" rx="6" fill="#8C7640" stroke="none" stroke-width="1" />
+<line x1="304.79999999999995" y1="496" x2="304.79999999999995" y2="516" stroke="#F87171" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="60" y1="540" x2="60" y2="554" stroke="#F87171" stroke-width="2.5" stroke-linecap="round"/>
+<text x="70" y="552" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >red mark = national late rate (6.8%)</text>
+<rect x="612" y="120" width="556" height="450" rx="16" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<text x="640" y="164" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#38BDF8" text-anchor="start" letter-spacing="1.5">HIGHEST RATE ≠ MOST LATE ORDERS</text>
+<text x="640" y="186" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8B98AE" text-anchor="start" >three states, three different stories</text>
+<rect x="632" y="216" width="516" height="96" rx="12" fill="#0E1628" stroke="#22304D" stroke-width="1" />
+<text x="652" y="256" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="28" font-weight="800" fill="#E9B949" text-anchor="start" >AL</text>
+<text x="716" y="246" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#E6EDF7" text-anchor="start" >Alagoas · Nordeste</text>
+<text x="716" y="268" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="start" >85 late of 397</text>
+<text x="716" y="292" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5D6B84" text-anchor="start" >the highest rate, but small volume</text>
+<text x="1128" y="256" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="800" fill="#E6EDF7" text-anchor="end" >21.4%</text>
+<text x="1128" y="278" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#8B98AE" text-anchor="end" >#1 by rate</text>
+<rect x="632" y="328" width="516" height="96" rx="12" fill="#0E1628" stroke="#22304D" stroke-width="1" />
+<text x="652" y="368" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="28" font-weight="800" fill="#E9B949" text-anchor="start" >RJ</text>
+<text x="716" y="358" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#E6EDF7" text-anchor="start" >Rio de Janeiro · Sudeste</text>
+<text x="716" y="380" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="start" >1,495 late of 12,353</text>
+<text x="716" y="404" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5D6B84" text-anchor="start" >a high rate and a high volume at once</text>
+<text x="1128" y="368" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="800" fill="#E6EDF7" text-anchor="end" >12.1%</text>
+<text x="1128" y="390" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#8B98AE" text-anchor="end" >#8 by rate · #2 by count</text>
+<rect x="632" y="440" width="516" height="96" rx="12" fill="#0E1628" stroke="#22304D" stroke-width="1" />
+<text x="652" y="480" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="28" font-weight="800" fill="#E9B949" text-anchor="start" >SP</text>
+<text x="716" y="470" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#E6EDF7" text-anchor="start" >São Paulo · Sudeste</text>
+<text x="716" y="492" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#8B98AE" text-anchor="start" >1,820 late of 40,495</text>
+<text x="716" y="516" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5D6B84" text-anchor="start" >the most late orders, at a low rate</text>
+<text x="1128" y="480" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="800" fill="#E6EDF7" text-anchor="end" >4.5%</text>
+<text x="1128" y="502" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#8B98AE" text-anchor="end" >#22 by rate · #1 by count</text>
+</svg>

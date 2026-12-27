@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+<defs>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#22304D"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/></marker>
+<marker id="arrd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5D6B84"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="760" rx="20" fill="#0B1220"/>
+<rect x="0" y="0" width="1280" height="760" rx="20" fill="url(#dots)" opacity="0.55"/>
+<rect x="0.5" y="0.5" width="1279" height="759" rx="20" fill="none" stroke="#22304D"/>
+<text x="40" y="52" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="start" letter-spacing="2">GOLD DATA MODEL</text>
+<text x="40" y="86" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#E6EDF7" text-anchor="start" >Star schema: two facts, four dimensions</text>
+<rect x="512" y="108" width="256" height="146" rx="12" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="512" y="108" width="256" height="50" rx="12" fill="#0E1628"/>
+<rect x="512" y="152" width="256" height="6" fill="#0E1628"/>
+<rect x="512" y="108" width="256" height="5" rx="2.5" fill="#AEB9CA"/>
+<text x="528" y="140" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="15" font-weight="700" fill="#E6EDF7" text-anchor="start" >seed_state_region</text>
+<line x1="512" y1="158" x2="768" y2="158" stroke="#22304D"/>
+<rect x="526" y="169" width="26" height="18" rx="4" fill="none" stroke="#E9B949" stroke-width="1" />
+<text x="539.0" y="182" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10" font-weight="700" fill="#E9B949" text-anchor="middle" >PK</text>
+<text x="584" y="182" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >state_code</text>
+<text x="584" y="209" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >region</text>
+<line x1="512" y1="224" x2="768" y2="224" stroke="#22304D"/>
+<text x="528" y="243" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B98AE" text-anchor="start" >1 row per state</text>
+<text x="754" y="243" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11" font-weight="600" fill="#8B98AE" text-anchor="end" >27 rows</text>
+<rect x="32" y="290" width="256" height="227" rx="12" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="32" y="290" width="256" height="50" rx="12" fill="#0E1628"/>
+<rect x="32" y="334" width="256" height="6" fill="#0E1628"/>
+<rect x="32" y="290" width="256" height="5" rx="2.5" fill="#E9B949"/>
+<text x="48" y="322" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="15" font-weight="700" fill="#E6EDF7" text-anchor="start" >dim_customers</text>
+<line x1="32" y1="340" x2="288" y2="340" stroke="#22304D"/>
+<rect x="46" y="351" width="26" height="18" rx="4" fill="none" stroke="#E9B949" stroke-width="1" />
+<text x="59.0" y="364" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10" font-weight="700" fill="#E9B949" text-anchor="middle" >PK</text>
+<text x="104" y="364" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >customer_id</text>
+<text x="104" y="391" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >customer_unique_id</text>
+<text x="104" y="418" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >customer_city</text>
+<rect x="46" y="432" width="26" height="18" rx="4" fill="none" stroke="#38BDF8" stroke-width="1" />
+<text x="59.0" y="445" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle" >FK</text>
+<text x="104" y="445" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >customer_state</text>
+<text x="104" y="472" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >customer_region</text>
+<line x1="32" y1="487" x2="288" y2="487" stroke="#22304D"/>
+<text x="48" y="506" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B98AE" text-anchor="start" >1 row per customer</text>
+<text x="274" y="506" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11" font-weight="600" fill="#8B98AE" text-anchor="end" >99,441 rows</text>
+<rect x="32" y="550" width="256" height="173" rx="12" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="32" y="550" width="256" height="50" rx="12" fill="#0E1628"/>
+<rect x="32" y="594" width="256" height="6" fill="#0E1628"/>
+<rect x="32" y="550" width="256" height="5" rx="2.5" fill="#E9B949"/>
+<text x="48" y="582" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="15" font-weight="700" fill="#E6EDF7" text-anchor="start" >dim_date</text>
+<line x1="32" y1="600" x2="288" y2="600" stroke="#22304D"/>
+<rect x="46" y="611" width="26" height="18" rx="4" fill="none" stroke="#E9B949" stroke-width="1" />
+<text x="59.0" y="624" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10" font-weight="700" fill="#E9B949" text-anchor="middle" >PK</text>
+<text x="104" y="624" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >date_day</text>
+<text x="104" y="651" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >tahun</text>
+<text x="104" y="678" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >bulan</text>
+<line x1="32" y1="693" x2="288" y2="693" stroke="#22304D"/>
+<text x="48" y="712" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B98AE" text-anchor="start" >1 row per day</text>
+<text x="274" y="712" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11" font-weight="600" fill="#8B98AE" text-anchor="end" >1,096 rows</text>
+<rect x="352" y="290" width="256" height="335" rx="12" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="352" y="290" width="256" height="50" rx="12" fill="#0E1628"/>
+<rect x="352" y="334" width="256" height="6" fill="#0E1628"/>
+<rect x="352" y="290" width="256" height="5" rx="2.5" fill="#A78BFA"/>
+<text x="368" y="322" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="15" font-weight="700" fill="#E6EDF7" text-anchor="start" >fct_orders</text>
+<line x1="352" y1="340" x2="608" y2="340" stroke="#22304D"/>
+<rect x="366" y="351" width="26" height="18" rx="4" fill="none" stroke="#E9B949" stroke-width="1" />
+<text x="379.0" y="364" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10" font-weight="700" fill="#E9B949" text-anchor="middle" >PK</text>
+<text x="424" y="364" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >order_id</text>
+<rect x="366" y="378" width="26" height="18" rx="4" fill="none" stroke="#38BDF8" stroke-width="1" />
+<text x="379.0" y="391" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle" >FK</text>
+<text x="424" y="391" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >customer_id</text>
+<rect x="366" y="405" width="26" height="18" rx="4" fill="none" stroke="#38BDF8" stroke-width="1" />
+<text x="379.0" y="418" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle" >FK</text>
+<text x="424" y="418" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >purchase_date</text>
+<text x="424" y="445" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >order_status</text>
+<text x="424" y="472" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >delay_days</text>
+<text x="424" y="499" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >is_late</text>
+<text x="424" y="526" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >has_timestamp_anomaly</text>
+<text x="424" y="553" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >total_payment</text>
+<text x="424" y="580" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >review_score</text>
+<line x1="352" y1="595" x2="608" y2="595" stroke="#22304D"/>
+<text x="368" y="614" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B98AE" text-anchor="start" >1 row per order</text>
+<text x="594" y="614" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11" font-weight="600" fill="#8B98AE" text-anchor="end" >99,441 rows</text>
+<rect x="672" y="290" width="256" height="308" rx="12" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="672" y="290" width="256" height="50" rx="12" fill="#0E1628"/>
+<rect x="672" y="334" width="256" height="6" fill="#0E1628"/>
+<rect x="672" y="290" width="256" height="5" rx="2.5" fill="#A78BFA"/>
+<text x="688" y="322" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="15" font-weight="700" fill="#E6EDF7" text-anchor="start" >fct_order_items</text>
+<line x1="672" y1="340" x2="928" y2="340" stroke="#22304D"/>
+<rect x="686" y="351" width="50" height="18" rx="4" fill="none" stroke="#E9B949" stroke-width="1" />
+<text x="711.0" y="364" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10" font-weight="700" fill="#E9B949" text-anchor="middle" >PK·FK</text>
+<text x="744" y="364" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >order_id</text>
+<rect x="686" y="378" width="26" height="18" rx="4" fill="none" stroke="#E9B949" stroke-width="1" />
+<text x="699.0" y="391" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10" font-weight="700" fill="#E9B949" text-anchor="middle" >PK</text>
+<text x="744" y="391" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >order_item_id</text>
+<rect x="686" y="405" width="26" height="18" rx="4" fill="none" stroke="#38BDF8" stroke-width="1" />
+<text x="699.0" y="418" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle" >FK</text>
+<text x="744" y="418" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >seller_id</text>
+<rect x="686" y="432" width="26" height="18" rx="4" fill="none" stroke="#38BDF8" stroke-width="1" />
+<text x="699.0" y="445" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle" >FK</text>
+<text x="744" y="445" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >product_id</text>
+<text x="744" y="472" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >price</text>
+<text x="744" y="499" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >freight_value</text>
+<text x="744" y="526" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >is_late</text>
+<text x="744" y="553" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >is_late_handover</text>
+<line x1="672" y1="568" x2="928" y2="568" stroke="#22304D"/>
+<text x="688" y="587" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B98AE" text-anchor="start" >1 row per order item</text>
+<text x="914" y="587" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11" font-weight="600" fill="#8B98AE" text-anchor="end" >112,650 rows</text>
+<rect x="992" y="290" width="256" height="200" rx="12" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="992" y="290" width="256" height="50" rx="12" fill="#0E1628"/>
+<rect x="992" y="334" width="256" height="6" fill="#0E1628"/>
+<rect x="992" y="290" width="256" height="5" rx="2.5" fill="#E9B949"/>
+<text x="1008" y="322" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="15" font-weight="700" fill="#E6EDF7" text-anchor="start" >dim_sellers</text>
+<line x1="992" y1="340" x2="1248" y2="340" stroke="#22304D"/>
+<rect x="1006" y="351" width="26" height="18" rx="4" fill="none" stroke="#E9B949" stroke-width="1" />
+<text x="1019.0" y="364" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10" font-weight="700" fill="#E9B949" text-anchor="middle" >PK</text>
+<text x="1064" y="364" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >seller_id</text>
+<text x="1064" y="391" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >seller_city</text>
+<rect x="1006" y="405" width="26" height="18" rx="4" fill="none" stroke="#38BDF8" stroke-width="1" />
+<text x="1019.0" y="418" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle" >FK</text>
+<text x="1064" y="418" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >seller_state</text>
+<text x="1064" y="445" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >seller_region</text>
+<line x1="992" y1="460" x2="1248" y2="460" stroke="#22304D"/>
+<text x="1008" y="479" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B98AE" text-anchor="start" >1 row per seller</text>
+<text x="1234" y="479" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11" font-weight="600" fill="#8B98AE" text-anchor="end" >3,095 rows</text>
+<rect x="992" y="520" width="256" height="173" rx="12" fill="#111A2E" stroke="#22304D" stroke-width="1" />
+<rect x="992" y="520" width="256" height="50" rx="12" fill="#0E1628"/>
+<rect x="992" y="564" width="256" height="6" fill="#0E1628"/>
+<rect x="992" y="520" width="256" height="5" rx="2.5" fill="#E9B949"/>
+<text x="1008" y="552" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="15" font-weight="700" fill="#E6EDF7" text-anchor="start" >dim_products</text>
+<line x1="992" y1="570" x2="1248" y2="570" stroke="#22304D"/>
+<rect x="1006" y="581" width="26" height="18" rx="4" fill="none" stroke="#E9B949" stroke-width="1" />
+<text x="1019.0" y="594" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="10" font-weight="700" fill="#E9B949" text-anchor="middle" >PK</text>
+<text x="1064" y="594" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#E6EDF7" text-anchor="start" >product_id</text>
+<text x="1064" y="621" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >category</text>
+<text x="1064" y="648" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="500" fill="#8B98AE" text-anchor="start" >product_weight_g</text>
+<line x1="992" y1="663" x2="1248" y2="663" stroke="#22304D"/>
+<text x="1008" y="682" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8B98AE" text-anchor="start" >1 row per product</text>
+<text x="1234" y="682" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11" font-weight="600" fill="#8B98AE" text-anchor="end" >32,951 rows</text>
+<path d="M288,360 C320.0,360 320.0,387 352,387" fill="none" stroke="#38BDF8" stroke-width="1.8" opacity="0.85"/>
+<line x1="296" y1="354" x2="296" y2="366" stroke="#38BDF8" stroke-width="1.8"/>
+<path d="M342,387 L352,380 M342,387 L352,394" stroke="#38BDF8" stroke-width="1.8" fill="none"/>
+<path d="M608,360 C640.0,360 640.0,360 672,360" fill="none" stroke="#38BDF8" stroke-width="1.8" opacity="0.85"/>
+<line x1="616" y1="354" x2="616" y2="366" stroke="#38BDF8" stroke-width="1.8"/>
+<path d="M662,360 L672,353 M662,360 L672,367" stroke="#38BDF8" stroke-width="1.8" fill="none"/>
+<path d="M992,360 C960.0,360 960.0,414 928,414" fill="none" stroke="#38BDF8" stroke-width="1.8" opacity="0.85"/>
+<line x1="984" y1="354" x2="984" y2="366" stroke="#38BDF8" stroke-width="1.8"/>
+<path d="M938,414 L928,407 M938,414 L928,421" stroke="#38BDF8" stroke-width="1.8" fill="none"/>
+<path d="M992,590 C960.0,590 960.0,441 928,441" fill="none" stroke="#38BDF8" stroke-width="1.8" opacity="0.85"/>
+<line x1="984" y1="584" x2="984" y2="596" stroke="#38BDF8" stroke-width="1.8"/>
+<path d="M938,441 L928,434 M938,441 L928,448" stroke="#38BDF8" stroke-width="1.8" fill="none"/>
+<path d="M288,620 C320.0,620 320.0,414 352,414" fill="none" stroke="#38BDF8" stroke-width="1.8" opacity="0.85"/>
+<line x1="296" y1="614" x2="296" y2="626" stroke="#38BDF8" stroke-width="1.8"/>
+<path d="M342,414 L352,407 M342,414 L352,421" stroke="#38BDF8" stroke-width="1.8" fill="none"/>
+<path d="M512,178 L174.0,178 Q160.0,178 160.0,192 L160.0,280" fill="none" stroke="#AEB9CA" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.85"/>
+<path d="M154.0,272 L160.0,280 L166.0,272" fill="none" stroke="#AEB9CA" stroke-width="1.6"/>
+<path d="M768,178 L1106.0,178 Q1120.0,178 1120.0,192 L1120.0,280" fill="none" stroke="#AEB9CA" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.85"/>
+<path d="M1114.0,272 L1120.0,280 L1126.0,272" fill="none" stroke="#AEB9CA" stroke-width="1.6"/>
+<text x="372" y="236" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11" font-weight="500" fill="#8B98AE" text-anchor="middle" >state_code → customer_state</text>
+<text x="908" y="236" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="11" font-weight="500" fill="#8B98AE" text-anchor="middle" >state_code → seller_state</text>
+<rect x="352" y="680" width="576" height="56" rx="12" fill="#14201A" stroke="#1F5C45" stroke-width="1" />
+<text x="372" y="704" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#34D399" text-anchor="start" >mart_delivery_by_region</text>
+<text x="372" y="724" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >fct_orders + dim_customers  ·  27 rows</text>
+<text x="652" y="704" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#34D399" text-anchor="start" >mart_delivery_by_seller</text>
+<text x="652" y="724" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="start" >fct_order_items + dim_sellers  ·  3,095 rows</text>
+<text x="1248" y="60" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B98AE" text-anchor="end" >PK primary key  ·  FK foreign key  ·  key columns only</text>
+</svg>
