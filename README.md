@@ -1,8 +1,8 @@
 # supply-chain-pipeline
 
 Project portofolio Data Engineer #1: pipeline data end-to-end dengan dataset
-Olist Brazilian E-Commerce. Tahap 1 (Bronze layer) dan Tahap 2 (Silver layer)
-sudah selesai.
+Olist Brazilian E-Commerce. Tahap 1 (Bronze layer), Tahap 2 (Silver layer),
+dan Tahap 3 (Gold layer) sudah selesai.
 
 ## Bronze Layer (Stage 1)
 
@@ -85,7 +85,7 @@ pemeriksaan tipe data, uji idempotensi, dan uji kegagalan.
 | `tests/`   | Tes otomatis dengan pytest                                               |
 | `docs/`    | Dokumentasi dan log verifikasi                                           |
 | `sql/`     | Skrip SQL penyiapan database dan schema                                  |
-| `dbt/`     | Project dbt untuk lapisan Silver (model, macro, tes)                     |
+| `dbt/`     | Project dbt untuk lapisan Silver dan Gold (model, seed, macro, tes)      |
 
 ## Silver Layer (Stage 2)
 
@@ -123,3 +123,64 @@ dotenv -f ..\.env run -- dbt build --select tag:silver --target prod
 - Geolokasi: 261.831 baris duplikat persis dibuang (1.000.163 menjadi 738.332 baris).
 - Pesanan: 1.382 pesanan dengan urutan waktu yang janggal ditandai, tidak dibuang.
 - Rincian keputusan tes: [silver-test-decisions.md](docs/silver-test-decisions.md).
+
+## Gold Layer (Stage 3)
+
+Lapisan Gold menjawab satu pertanyaan bisnis: **pesanan, seller, dan wilayah mana yang
+paling sering terlambat?** Berbeda dengan Silver, Gold memuat logika bisnis: aturan
+telat, penggabungan antartabel, dan peringkat.
+
+### Arsitektur
+```
+silver (8 model stg_olist__*) + seed seed_state_region (27 negara bagian → 5 region)
+   ↓ dbt: ref(...)
+gold (4 dimensi + 2 fakta → 2 mart)
+```
+
+| Kelompok | Model | Satu baris per |
+|---|---|---|
+| Dimensi | `dim_date`, `dim_customers`, `dim_sellers`, `dim_products` | tanggal, pelanggan, seller, produk |
+| Fakta | `fct_orders` | pesanan |
+| Fakta | `fct_order_items` | barang dalam pesanan |
+| Mart | `mart_delivery_by_seller` | seller |
+| Mart | `mart_delivery_by_region` | negara bagian pelanggan |
+
+- Target `dev` menulis ke schema `dev_gold`; target `prod` menulis ke schema `gold`.
+- Definisi istilah dan aturan bisnis: [gold-design.md](docs/gold-design.md).
+- Alasan desain: [ADR 0003](docs/adr/0003-gold-layer-design.md).
+
+![Lineage Silver ke Gold](docs/images/gold-lineage.png)
+
+### Cara menjalankan
+Bronze harus sudah terisi (lihat Stage 1). Perintah untuk PowerShell, dengan virtual
+environment aktif dan file `.env` terisi.
+
+```powershell
+cd dbt
+dotenv -f ..\.env run -- dbt deps
+dotenv -f ..\.env run -- dbt build --select tag:silver tag:gold                 # dev
+dotenv -f ..\.env run -- dbt build --select tag:silver tag:gold --target prod
+```
+
+### Kualitas data
+- Gold: 8 model, 1 seed, dan 33 tes data. Semua tes Gold lulus.
+- Build Silver dan Gold di target `dev`: 106 langkah (17 model, 1 seed, 88 tes data),
+  105 lulus, 1 peringatan, 0 error, sekitar 25 detik. Peringatan berasal dari Silver
+  (13 produk tanpa terjemahan kategori).
+- Tes khusus Gold: `assert_gold_is_late_consistent` (aturan telat),
+  `assert_gold_amounts_match` (total uang sama dengan Silver), dan
+  `assert_gold_row_counts_match` (kecocokan jumlah baris).
+
+### Temuan
+- Tingkat telat keseluruhan: **6,8%** (6.535 dari 96.476 pesanan yang bisa dinilai).
+- Negara bagian tertinggi: **AL** (Nordeste), 21,4% (85 dari 397). Tiga teratas
+  (AL, MA, SE) semuanya di wilayah Nordeste.
+- Seller tertinggi (minimal 30 pesanan): `ede0c036…` dari Ribeirao Preto (SP),
+  32,6% (14 dari 43).
+- Rincian dan cara membaca hasil: [gold-design.md](docs/gold-design.md).
+
+### Keterbatasan
+- Pesanan yang tidak pernah sampai (2.965 pesanan tanpa tanggal terima) tidak
+  terhitung telat, sehingga masalah pengiriman sebenarnya bisa lebih besar.
+- Keterlambatan seller ikut dipengaruhi kurir. Kolom `is_late_handover` membantu
+  memisahkannya, tetapi tidak sepenuhnya.
