@@ -15,9 +15,10 @@ seeds:
         data_tests:
           - not_null
           - accepted_values:
-              values:
-                - "Norte"
-                - "Nordeste"
-                - "Centro-Oeste"
-                - "Sudeste"
-                - "Sul"
+              arguments:
+                values:
+                  - "Norte"
+                  - "Nordeste"
+                  - "Centro-Oeste"
+                  - "Sudeste"
+                  - "Sul"
