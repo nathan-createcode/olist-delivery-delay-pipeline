@@ -97,3 +97,23 @@ Ketiga kegagalan di bawah dibuat dengan sengaja di target dev, supaya bentuknya 
   disamakan di `requirements.txt`.
 - **Pelajaran:** dbt yang berjalan belum berarti versi paketnya cocok. Jalankan `pip check`
   sesudah memasang paket baru.
+
+## Gold
+
+### Latihan 1: aturan telat salah
+
+- **Perubahan sengaja:** di model `fct_orders`, pesanan dianggap telat kalau selisih hari `>= 0`, padahal seharusnya `> 0`.
+- **Gejala:** tabel berhasil dibuat, tetapi tes `assert_gold_is_late_consistent` gagal dengan 1292 baris.
+- **Penyebab:** pesanan yang tiba tepat pada tanggal estimasi ikut dihitung telat.
+- **Pemulihan:** file dikembalikan dengan `git restore`, lalu model dibangun ulang.
+- **Pelajaran:** SQL yang berjalan tanpa error belum tentu benar. Aturan bisnis perlu tes sendiri.
+
+### Latihan 2: filter review terbaru dihapus
+
+- **Perubahan sengaja:** filter yang mengambil satu review terbaru per pesanan dihapus.
+- **Gejala:** jumlah baris `fct_orders` naik dari 99441 menjadi 99992. Tes keunikan `order_id` gagal pada 547 pesanan, dan tes kecocokan total uang dengan Silver juga gagal.
+- **Penyebab:** pesanan yang punya beberapa review tergandakan saat digabung (fan-out), sehingga uangnya terhitung lebih dari sekali.
+- **Pemulihan:** file dikembalikan dengan `git restore`, lalu model dibangun ulang.
+- **Pelajaran:** sebelum digabung, pastikan tabel pendamping hanya satu baris per pesanan.
+
+Kedua latihan dijalankan di lingkungan dev.
